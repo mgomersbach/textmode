@@ -59,9 +59,9 @@ The iconic `< Button >` uses pseudo-elements:
 
 The theme works without JavaScript. When JS is available, you get:
 
-<div class="alert">Boot animation - the blue screen reveal effect</div>
-<div class="alert alert-success">Code copy buttons - click to copy blocks or individual lines</div>
-<div class="alert alert-error">This is what an error alert looks like in the theme</div>
+{{< alert >}}Boot animation - the blue screen reveal effect{{< /alert >}}
+{{< alert type="success" >}}Code copy buttons - click to copy blocks or individual lines{{< /alert >}}
+{{< alert type="error" >}}This is what an error alert looks like in the theme{{< /alert >}}
 
 ## Screenshot Gallery
 

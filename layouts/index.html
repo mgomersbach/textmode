@@ -1,6 +1,6 @@
 {{ define "main" }}
-{{ .Content }}
 {{ $posts := where .Site.RegularPages "Section" "posts" }}
+{{ if $posts }}
 <div class="dos-window">
   <div class="dos-window-header">Recent Posts</div>
   <div class="dos-window-body">
@@ -22,4 +22,7 @@
     </table>
   </div>
 </div>
+{{ end }}
+
+{{ .Content }}
 {{ end }}

@@ -46,12 +46,9 @@ If you're interested in retro computing, check out these resources:
 
 Here's a look at the original IBM PC in action:
 
-<div class="dos-window">
-  <div class="dos-window-header">VIDEO.AVI</div>
-  <div class="dos-window-body">
-    <iframe width="100%" height="315" src="https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ" frameborder="0" allowfullscreen style="filter: none;"></iframe>
-  </div>
-</div>
+{{< dos-window title="VIDEO.AVI" >}}
+<iframe width="100%" height="315" src="https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ" frameborder="0" allowfullscreen style="filter: none;"></iframe>
+{{< /dos-window >}}
 
 ---
 

@@ -14,9 +14,9 @@ title: "Components"
 
 ## Alerts
 
-<div class="alert"><button class="close">&times;</button>This is a dismissible alert (with JS, click X to dismiss).</div>
-<div class="alert alert-success">This is a success alert.</div>
-<div class="alert alert-error">This is an error/danger alert.</div>
+{{< alert dismiss="true" >}}This is a dismissible alert (with JS, click X to dismiss).{{< /alert >}}
+{{< alert type="success" >}}This is a success alert.{{< /alert >}}
+{{< alert type="error" >}}This is an error/danger alert.{{< /alert >}}
 
 ## Labels and Badges
 
@@ -29,25 +29,21 @@ title: "Components"
 
 ## DOS Window
 
-<div class="dos-window">
-  <div class="dos-window-header">Window Title</div>
-  <div class="dos-window-body">
-    <p>This is a DOS-style window with a title bar and drop shadow.</p>
-  </div>
-</div>
+{{< dos-window title="Window Title" >}}
+This is a DOS-style window with a title bar and drop shadow.
+{{< /dos-window >}}
 
 ## Well
 
-<div class="well">
-  This is a well - a simple container with a black background.
-</div>
+{{< well >}}
+This is a well - a simple container with a black background.
+{{< /well >}}
 
 ## Hero Unit
 
-<div class="hero">
-  <h1>BLINKING HEADLINE</h1>
-  <p>The hero unit has a double border, cyan background, and the h1 blinks.</p>
-</div>
+{{< hero title="BLINKING HEADLINE" >}}
+The hero unit has a double border, cyan background, and the h1 blinks.
+{{< /hero >}}
 
 ## Progress Bars
 
@@ -65,17 +61,12 @@ title: "Components"
 
 ## Table
 
-<table class="table table-bordered">
-  <thead>
-    <tr><th>Command</th><th>Description</th></tr>
-  </thead>
-  <tbody>
-    <tr><td>DIR</td><td>List directory contents</td></tr>
-    <tr><td>COPY</td><td>Copy files</td></tr>
-    <tr><td>DEL</td><td>Delete files</td></tr>
-    <tr><td>FORMAT</td><td>Format a disk</td></tr>
-  </tbody>
-</table>
+| Command | Description |
+|---|---|
+| DIR | List directory contents |
+| COPY | Copy files |
+| DEL | Delete files |
+| FORMAT | Format a disk |
 
 ## Dropdown (CSS-only)
 
@@ -124,25 +115,7 @@ title: "Components"
 
 ## Tooltip (CSS-only)
 
-<p>Hover over <span data-tooltip="This is a tooltip!">this text</span> to see a tooltip.</p>
-
-## Media Object
-
-<div class="media">
-  <div class="media-object" style="width: 64px; height: 40px; background: #555; text-align: center; line-height: 40px;">IMG</div>
-  <div class="media-body">
-    <h4 class="media-heading">Media heading</h4>
-    This is the media body text, aligned next to the media object.
-  </div>
-</div>
-
-## Thumbnails
-
-<ul class="thumbnails">
-  <li><div class="thumbnail" style="width: 120px; height: 80px; background: #00aaaa; text-align: center; line-height: 80px;">Thumb 1</div></li>
-  <li><div class="thumbnail" style="width: 120px; height: 80px; background: #00aa00; text-align: center; line-height: 80px;">Thumb 2</div></li>
-  <li><div class="thumbnail" style="width: 120px; height: 80px; background: #aa0000; text-align: center; line-height: 80px;">Thumb 3</div></li>
-</ul>
+Hover over <span data-tooltip="This is a tooltip!">this text</span> to see a tooltip.
 
 ## Form Controls
 

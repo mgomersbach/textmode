@@ -325,6 +325,110 @@
     init();
   }
 
+  function initDosScrollbars() {
+    var containers = document.querySelectorAll('.dos-page-scroll, .dos-window-scroll');
+    for (var i = 0; i < containers.length; i++) {
+      buildScrollbar(containers[i]);
+    }
+  }
+
+  function buildScrollbar(container) {
+    var wrapper = document.createElement('div');
+    wrapper.className = 'dos-scroll-wrapper';
+
+    var content = document.createElement('div');
+    content.className = 'dos-scroll-content';
+    while (container.firstChild) content.appendChild(container.firstChild);
+
+    var bar = document.createElement('div');
+    bar.className = 'dos-scroll-bar';
+
+    var btnUp = document.createElement('div');
+    btnUp.className = 'dos-scroll-btn dos-scroll-up';
+    btnUp.textContent = '\u25B2';
+
+    var track = document.createElement('div');
+    track.className = 'dos-scroll-track';
+
+    var thumb = document.createElement('div');
+    thumb.className = 'dos-scroll-thumb';
+    thumb.textContent = '\u2588';
+
+    var trackFill = document.createElement('div');
+    trackFill.className = 'dos-scroll-track-fill';
+
+    var btnDown = document.createElement('div');
+    btnDown.className = 'dos-scroll-btn dos-scroll-down';
+    btnDown.textContent = '\u25BC';
+
+    track.appendChild(trackFill);
+    track.appendChild(thumb);
+    bar.appendChild(btnUp);
+    bar.appendChild(track);
+    bar.appendChild(btnDown);
+    wrapper.appendChild(content);
+    wrapper.appendChild(bar);
+    container.appendChild(wrapper);
+    container.classList.add('dos-scroll-active');
+    if (container.classList.contains('dos-page-scroll')) {
+      document.body.style.overflow = 'hidden';
+    }
+
+    function updateThumb() {
+      var ratio = content.clientHeight / content.scrollHeight;
+      if (ratio >= 1) {
+        bar.style.display = 'none';
+        return;
+      }
+      bar.style.display = '';
+      var trackH = track.clientHeight;
+      var thumbH = Math.max(20, trackH * ratio);
+      var scrollRatio = content.scrollTop / (content.scrollHeight - content.clientHeight);
+      var thumbTop = scrollRatio * (trackH - thumbH);
+      thumb.style.height = thumbH + 'px';
+      thumb.style.top = thumbTop + 'px';
+    }
+
+    content.addEventListener('scroll', updateThumb);
+    window.addEventListener('resize', updateThumb);
+    updateThumb();
+
+    btnUp.addEventListener('mousedown', function () {
+      var id = setInterval(function () { content.scrollTop -= 20; }, 50);
+      document.addEventListener('mouseup', function stop() { clearInterval(id); document.removeEventListener('mouseup', stop); });
+    });
+
+    btnDown.addEventListener('mousedown', function () {
+      var id = setInterval(function () { content.scrollTop += 20; }, 50);
+      document.addEventListener('mouseup', function stop() { clearInterval(id); document.removeEventListener('mouseup', stop); });
+    });
+
+    track.addEventListener('click', function (e) {
+      if (e.target === thumb) return;
+      var rect = track.getBoundingClientRect();
+      var clickRatio = (e.clientY - rect.top) / rect.height;
+      content.scrollTop = clickRatio * (content.scrollHeight - content.clientHeight);
+    });
+
+    var dragging = false, dragStartY, dragStartScroll;
+    thumb.addEventListener('mousedown', function (e) {
+      dragging = true;
+      dragStartY = e.clientY;
+      dragStartScroll = content.scrollTop;
+      e.preventDefault();
+    });
+    document.addEventListener('mousemove', function (e) {
+      if (!dragging) return;
+      var dy = e.clientY - dragStartY;
+      var trackH = track.clientHeight;
+      var ratio = content.clientHeight / content.scrollHeight;
+      var thumbH = Math.max(20, trackH * ratio);
+      var scrollRange = content.scrollHeight - content.clientHeight;
+      content.scrollTop = dragStartScroll + (dy / (trackH - thumbH)) * scrollRange;
+    });
+    document.addEventListener('mouseup', function () { dragging = false; });
+  }
+
   function init() {
     bootAnimation();
     initDismissible();
@@ -332,6 +436,7 @@
     initTypewriter();
     initCodeCopy();
     initSchemePicker();
+    initDosScrollbars();
   }
 
 })();
