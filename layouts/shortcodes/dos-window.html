@@ -1,5 +1,9 @@
 <div class="dos-window">
-  <div class="dos-window-header">{{ .Get "title" | default "UNTITLED" }}</div>
+  {{ if .Get "collapse" }}<input type="checkbox" id="dos-wintoggle-{{ .Ordinal }}" class="dos-window-toggle" style="display:none">{{ end }}
+  <div class="dos-window-header">
+    {{ .Get "title" | default "UNTITLED" }}
+    {{ if .Get "collapse" }}<label for="dos-wintoggle-{{ .Ordinal }}" class="dos-window-toggle-label"></label>{{ end }}
+  </div>
   {{ if .Get "scroll" }}<div class="dos-window-scroll">{{ .Inner | markdownify }}</div>
   {{ else }}<div class="dos-window-body">{{ .Inner | markdownify }}</div>
   {{ end }}
