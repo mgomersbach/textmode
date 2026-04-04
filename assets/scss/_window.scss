@@ -9,6 +9,7 @@
 }
 
 .dos-window-header {
+  position: relative;
   padding: 2px $line-width;
   background: var(--dos-window-header-bg);
   color: var(--dos-window-header-text);
@@ -18,6 +19,29 @@
 
 .dos-window-body {
   padding: $ts $rhs $bs $lhs;
+}
+
+.dos-window-toggle {
+  display: none;
+}
+
+.dos-window-toggle-label {
+  position: absolute;
+  top: 2px;
+  right: $line-width;
+  cursor: pointer;
+  color: var(--dos-window-header-text);
+  &:hover { color: var(--dos-link); }
+  &::after { content: "\25B2"; }
+}
+
+.dos-window-toggle:checked ~ .dos-window-header .dos-window-toggle-label::after {
+  content: "\25BC";
+}
+
+.dos-window-toggle:checked ~ .dos-window-body,
+.dos-window-toggle:checked ~ .dos-window-scroll {
+  display: none;
 }
 
 .dos-panel {

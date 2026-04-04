@@ -33,6 +33,12 @@ title: "Components"
 This is a DOS-style window with a title bar and drop shadow.
 {{< /dos-window >}}
 
+## Collapsible Window
+
+{{< dos-window title="COLLAPSIBLE.TXT" collapse="true" >}}
+Click the arrow in the top-right corner of the title bar to collapse this window. Click again to expand it. Just like Turbo Pascal.
+{{< /dos-window >}}
+
 ## Well
 
 {{< well >}}
