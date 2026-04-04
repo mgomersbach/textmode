@@ -1,0 +1,55 @@
+.modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  z-index: $z-modal;
+  display: none;
+  min-width: 300px;
+  max-width: 80%;
+  border: 6px double var(--dos-border-color);
+  background: var(--dos-window-bg);
+  color: var(--dos-text);
+  box-shadow: 10px 10px var(--dos-shadow-color);
+  transform: translate(-50%, -50%);
+
+  &:target { display: block; }
+}
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: $z-modal-backdrop;
+  display: none;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.7);
+  cursor: pointer;
+
+  &:hover { background: rgba(0, 0, 0, 0.7); }
+}
+
+.modal:target + .modal-overlay { display: block; }
+
+.modal-header {
+  padding: 2px $line-width;
+  background: var(--dos-window-header-bg);
+  color: var(--dos-window-header-text);
+  text-align: center;
+}
+
+.modal-body {
+  padding: $ts $rhs $bs $lhs;
+}
+
+.modal-footer {
+  padding: $ts $rhs $bs $lhs;
+  border-top: $border-width solid var(--dos-border-color);
+  text-align: right;
+}
+
+.modal-close {
+  color: var(--dos-text);
+  text-decoration: none;
+  &:hover { background: transparent; color: var(--dos-link); }
+}

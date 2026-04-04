@@ -1,0 +1,337 @@
+/**
+ * TextMode - Progressive Enhancement
+ *
+ * All features are progressive - the site works fully without JS.
+ * Text browsers (links, lynx, w3m) ignore this entirely.
+ *
+ * Features:
+ *   1. Boot animation (blue screen reveal + cursor fly-by)
+ *   2. Dismissible alerts (click X to remove)
+ *   3. DOS block cursor following the mouse
+ *   4. Typewriter effect on elements with [data-typewriter]
+ *   5. Code copy buttons (block + line)
+ *
+ * Configuration via window.dosTui object:
+ *   dosTui.fastLoad    = true   // skip boot animation
+ *   dosTui.onePass     = true   // skip the cursor fly-by (second pass)
+ *   dosTui.speedFactor = 1.5    // animation speed multiplier
+ *   dosTui.cursor      = false  // disable DOS cursor
+ * 
+ *  Many thanks to BOOTSTRA.386 for the inspiration on the boot animation and cursor.
+ */
+
+(function () {
+  'use strict';
+
+  var config = window.dosTui || {};
+  var CHAR_W = 12.4;
+  var CHAR_H = 20;
+
+  function bootAnimation() {
+    if (config.fastLoad) {
+      document.body.style.visibility = 'visible';
+      return;
+    }
+
+    var speedFactor = 1 / (config.speedFactor || 1) * 165000;
+    var height = window.innerHeight;
+    var width = window.innerWidth;
+    var rounds = (height * width / speedFactor);
+    var column = width;
+    var row = height - CHAR_H;
+    var pass = 0;
+
+    var bodyHidden = getComputedStyle(document.body).visibility === 'hidden';
+
+    if (!bodyHidden) {
+      pass = 1;
+      rounds /= 2;
+    }
+
+    var wrap, bar, cursor;
+
+    if (pass === 0) {
+      wrap = document.createElement('div');
+      wrap.id = 'dos-boot-wrap';
+      bar = document.createElement('div');
+      bar.id = 'dos-boot-bar';
+      bar.innerHTML = '\u2584';
+      wrap.appendChild(bar);
+      document.body.appendChild(wrap);
+      document.body.style.visibility = 'visible';
+    } else {
+      cursor = createCursorEl();
+      document.body.appendChild(cursor);
+    }
+
+    var ival = setInterval(function () {
+      for (var m = 0; m < rounds; m++) {
+        column -= CHAR_W;
+
+        if (column <= 0) {
+          column = width;
+          row -= (pass === 0 ? CHAR_H : CHAR_H * 4);
+        }
+
+        if (row <= 0) {
+          pass++;
+          row = height - CHAR_H;
+
+          if (pass === 2) {
+            if (cursor && cursor.parentNode) cursor.parentNode.removeChild(cursor);
+            clearInterval(ival);
+            return;
+          } else {
+            if (wrap && wrap.parentNode) wrap.parentNode.removeChild(wrap);
+            if (config.onePass) {
+              clearInterval(ival);
+              return;
+            }
+            cursor = createCursorEl();
+            document.body.appendChild(cursor);
+            rounds /= 2;
+          }
+        }
+
+        if (pass === 0 && wrap) {
+          bar.style.width = column + 'px';
+          wrap.style.height = row + 'px';
+        } else if (cursor) {
+          cursor.style.right = column + 'px';
+          cursor.style.bottom = row + 'px';
+        }
+      }
+    }, 1);
+  }
+
+  function createCursorEl() {
+    var el = document.createElement('div');
+    el.id = 'dos-boot-cursor';
+    el.innerHTML = '\u2584';
+    return el;
+  }
+
+  function initDismissible() {
+    var closeBtns = document.querySelectorAll('.alert .close, .close[data-dismiss]');
+    for (var i = 0; i < closeBtns.length; i++) {
+      closeBtns[i].addEventListener('click', function (e) {
+        e.preventDefault();
+        var target = this.closest('.alert') || this.parentElement;
+        if (target) {
+          target.style.display = 'none';
+        }
+      });
+    }
+  }
+
+  function initDosCursor() {
+    if (config.cursor === false) return;
+
+    if ('ontouchstart' in window) return;
+
+    var cursor = document.createElement('div');
+    cursor.className = 'dos-cursor';
+    document.body.appendChild(cursor);
+    document.body.classList.add('dos-cursor-active');
+
+    document.addEventListener('mousemove', function (e) {
+      cursor.style.left = e.clientX + 'px';
+      cursor.style.top = e.clientY + 'px';
+    });
+
+    document.addEventListener('mouseleave', function () {
+      cursor.style.display = 'none';
+    });
+    document.addEventListener('mouseenter', function () {
+      cursor.style.display = '';
+    });
+  }
+
+  function initTypewriter() {
+    var elements = document.querySelectorAll('[data-typewriter]');
+    for (var i = 0; i < elements.length; i++) {
+      typewrite(elements[i]);
+    }
+  }
+
+  function typewrite(el) {
+    var text = el.textContent;
+    var speed = parseInt(el.getAttribute('data-typewriter'), 10) || 50;
+    var idx = 0;
+
+    el.textContent = '';
+    el.style.visibility = 'visible';
+
+    var timer = setInterval(function () {
+      el.textContent += text.charAt(idx);
+      idx++;
+      if (idx >= text.length) {
+        clearInterval(timer);
+      }
+    }, speed);
+  }
+
+  function initCodeCopy() {
+    var blocks = document.querySelectorAll('.highlight pre, pre > code');
+    var seen = [];
+
+    for (var i = 0; i < blocks.length; i++) {
+      var pre = blocks[i].tagName === 'PRE' ? blocks[i] : blocks[i].parentElement;
+      if (seen.indexOf(pre) !== -1) continue;
+      seen.push(pre);
+
+      pre.style.position = 'relative';
+
+      var btn = document.createElement('button');
+      btn.className = 'code-copy-btn';
+      btn.textContent = '[ COPY ]';
+      btn.setAttribute('aria-label', 'Copy code to clipboard');
+      btn.addEventListener('click', makeBlockCopyHandler(pre));
+      pre.appendChild(btn);
+
+      addLineCopy(pre);
+    }
+  }
+
+  function makeBlockCopyHandler(pre) {
+    return function (e) {
+      e.preventDefault();
+      var code = getCodeText(pre);
+      copyToClipboard(code, this);
+    };
+  }
+
+  function addLineCopy(pre) {
+    var code = pre.querySelector('code') || pre;
+
+    var spans = code.children;
+    for (var j = 0; j < spans.length; j++) {
+      var span = spans[j];
+      if (span.tagName === 'SPAN' && getComputedStyle(span).display === 'flex') {
+        span.classList.add('code-line');
+      }
+    }
+
+    code.addEventListener('click', function (e) {
+      var target = e.target;
+
+      while (target && target !== code && !target.classList.contains('code-line')) {
+        target = target.parentElement;
+      }
+
+      if (target && target.classList.contains('code-line')) {
+        var lineText = target.textContent;
+        if (lineText.trim()) {
+          copyToClipboard(lineText.replace(/\n$/, ''), target);
+        }
+      }
+    });
+  }
+
+  function getCodeText(pre) {
+    var code = pre.querySelector('code');
+    if (code) return code.textContent;
+    var clone = pre.cloneNode(true);
+    var btns = clone.querySelectorAll('.code-copy-btn');
+    for (var i = 0; i < btns.length; i++) btns[i].remove();
+    return clone.textContent;
+  }
+
+  function copyToClipboard(text, feedbackEl) {
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(text).then(function () {
+        showCopyFeedback(feedbackEl);
+      });
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showCopyFeedback(feedbackEl); }
+      catch (e) { /* yolo fail */ }
+      document.body.removeChild(ta);
+    }
+  }
+
+  function showCopyFeedback(el) {
+    if (el.classList.contains('code-copy-btn')) {
+      var orig = el.textContent;
+      el.textContent = '[ OK! ]';
+      setTimeout(function () { el.textContent = orig; }, 1500);
+    } else {
+      el.classList.add('line-copied');
+      var tip = document.createElement('span');
+      tip.className = 'line-copied-tip';
+      tip.textContent = 'COPIED';
+      el.appendChild(tip);
+      setTimeout(function () {
+        el.classList.remove('line-copied');
+        if (tip.parentNode) tip.parentNode.removeChild(tip);
+      }, 1200);
+    }
+  }
+
+  function initSchemePicker() {
+    var saved = localStorage.getItem('textmode-scheme');
+    if (saved !== null) {
+      applyScheme(saved);
+    }
+
+    var pickers = document.querySelectorAll('.scheme-picker');
+    for (var i = 0; i < pickers.length; i++) {
+      pickers[i].style.display = '';
+    }
+
+    var links = document.querySelectorAll('[data-scheme]');
+    for (var j = 0; j < links.length; j++) {
+      links[j].addEventListener('click', function (e) {
+        e.preventDefault();
+        var scheme = this.getAttribute('data-scheme');
+        applyScheme(scheme);
+        localStorage.setItem('textmode-scheme', scheme);
+
+        var details = this.closest('details');
+        if (details) details.removeAttribute('open');
+      });
+    }
+  }
+
+  function applyScheme(scheme) {
+    var classes = document.body.className.split(' ');
+    var filtered = [];
+    for (var i = 0; i < classes.length; i++) {
+      if (classes[i].indexOf('scheme-') !== 0) {
+        filtered.push(classes[i]);
+      }
+    }
+    if (scheme) {
+      filtered.push('scheme-' + scheme);
+    }
+    document.body.className = filtered.join(' ').trim();
+  }
+
+  try {
+    var earlyScheme = localStorage.getItem('textmode-scheme');
+    if (earlyScheme !== null) {
+      applyScheme(earlyScheme);
+    }
+  } catch (e) { /* skip da localStorage */ }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+
+  function init() {
+    bootAnimation();
+    initDismissible();
+    initDosCursor();
+    initTypewriter();
+    initCodeCopy();
+    initSchemePicker();
+  }
+
+})();

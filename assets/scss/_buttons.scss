@@ -1,0 +1,83 @@
+.btn {
+  display: inline-block;
+  margin-bottom: $base-line-height;
+  padding: 0 $line-width;
+  border: 0;
+  border-radius: 0;
+  background: var(--dos-btn-bg);
+  color: var(--dos-btn-text);
+  font-size: $base-font-size;
+  line-height: $base-line-height;
+  text-align: center;
+  vertical-align: middle;
+  cursor: default;
+  box-shadow: #{$line-width} #{$half-line-height} 0 var(--dos-shadow-color);
+
+  &::before { content: "< "; }
+  &::after  { content: " >"; }
+
+  &:hover,
+  &:focus {
+    outline: 0;
+    background: $gray-dark;
+    color: var(--dos-heading);
+    text-decoration: none;
+  }
+
+  &:hover::before,
+  &:hover::after {
+    color: var(--dos-heading);
+  }
+
+  &.active,
+  &:active {
+    outline: 0;
+    box-shadow: none;
+    transform: translate(#{$half-line-height}, #{$half-line-height});
+  }
+
+  &.disabled,
+  &[disabled] {
+    cursor: default;
+    box-shadow: none;
+    opacity: 0.65;
+  }
+}
+
+.btn-primary { background: var(--dos-btn-bg); color: var(--dos-btn-text); }
+.btn-warning { background: lighten($orange, 15%); }
+.btn-danger  { background: #ee5f5b; }
+.btn-success { background: #62c462; }
+.btn-info    { background: #5bc0de; }
+.btn-inverse { background: #444; color: $white; }
+
+.btn-block {
+  display: block;
+  width: 100%;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.btn-block + .btn-block {
+  margin-top: 5px;
+}
+
+.btn-link {
+  border-color: transparent;
+  background-color: transparent;
+  color: var(--dos-link);
+  cursor: pointer;
+  box-shadow: none;
+
+  &:hover,
+  &:focus {
+    background-color: $green-dark;
+    color: var(--dos-link);
+    text-decoration: none;
+  }
+
+  &.disabled,
+  &[disabled] {
+    &:hover, &:focus { color: $gray-dark; }
+  }
+}

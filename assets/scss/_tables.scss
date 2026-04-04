@@ -1,0 +1,55 @@
+table {
+  max-width: 100%;
+  background-color: transparent;
+}
+
+.content table,
+.table {
+  width: 100%;
+  margin-bottom: $base-line-height;
+  border: 6px double var(--dos-border-color);
+  border-collapse: separate;
+  border-spacing: 0;
+  box-shadow: 10px 10px var(--dos-shadow-color);
+
+  th, td {
+    padding: 0 $line-width;
+    border-bottom: $border-width solid var(--dos-border-color);
+    border-right: $border-width solid var(--dos-border-color);
+    line-height: $base-line-height;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  th:last-child, td:last-child { border-right: 0; }
+  tbody tr:last-child td { border-bottom: 0; }
+  thead:first-child tr:first-child th { border-top: 0; }
+
+  th {
+    border-bottom: $border-width solid var(--dos-border-color);
+    background: var(--dos-window-header-bg);
+    color: var(--dos-window-header-text);
+    font-weight: normal;
+  }
+
+  tbody > tr:nth-child(even) > td {
+    background-color: rgba(255, 255, 255, 0.05);
+  }
+
+  tbody > tr:hover > td {
+    background: var(--dos-window-header-bg);
+    color: var(--dos-window-header-text);
+    a { color: var(--dos-window-header-text); }
+  }
+}
+
+.table-condensed {
+  th, td { padding: 0 4px; }
+}
+
+.table tbody tr {
+  &.success > td { background-color: $black; color: $green-dark; }
+  &.error > td   { background-color: $red-dark; }
+  &.warning > td { background-color: $cyan-dark; }
+  &.info > td    { background-color: $blue-dark; }
+}

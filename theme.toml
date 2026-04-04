@@ -1,0 +1,31 @@
+name = "TextMode"
+license = "MIT"
+licenselink = "https://github.com/mgomersbach/textmode/blob/main/LICENSE"
+description = "A retro DOS text-mode inspired Hugo theme with 7 color schemes, progressive JS enhancements, and text browser support."
+homepage = "https://github.com/mgomersbach/textmode"
+demosite = "https://mgomersbach.github.io/textmode/"
+min_version = "0.114.0"
+
+tags = [
+  "blog",
+  "retro",
+  "monospace",
+  "terminal",
+  "dark",
+  "responsive",
+  "personal"
+]
+
+features = [
+  "color schemes",
+  "syntax highlighting",
+  "responsive",
+  "text browser compatible",
+  "no npm required",
+  "progressive enhancement",
+  "code copy buttons"
+]
+
+[author]
+  name = "Mark Gomersbach"
+  homepage = "https://www.gomersbach.com/"

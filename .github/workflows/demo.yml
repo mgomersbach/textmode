@@ -1,0 +1,82 @@
+name: Build, Screenshot & Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: peaceiris/actions-hugo@v3
+        with:
+          hugo-version: "0.147.7"
+          extended: true
+
+      - name: Build demo site
+        working-directory: exampleSite
+        run: hugo --minify --themesDir ../.. --baseURL "https://mgomersbach.github.io/textmode/"
+
+      - name: Install Playwright
+        run: npx playwright install --with-deps chromium
+
+      - name: Serve site and take screenshots
+        working-directory: exampleSite
+        run: |
+          # Serve the built site in background
+          npx serve public -l 8080 &
+          sleep 2
+
+          npx playwright screenshot \
+            --viewport-size="1500,1000" \
+            --wait-for-timeout=2000 \
+            http://localhost:8080 \
+            ../images/screenshot.png
+
+          npx playwright screenshot \
+            --viewport-size="900,600" \
+            --wait-for-timeout=2000 \
+            http://localhost:8080 \
+            ../images/tn.png
+
+          kill %1 || true
+
+      - name: Commit screenshots if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add images/screenshot.png images/tn.png
+          git diff --staged --quiet || git commit -m "Update theme screenshots [skip ci]"
+          git push || true
+
+      - name: Setup Pages
+        id: pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: exampleSite/public
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

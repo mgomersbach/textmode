@@ -1,0 +1,10 @@
+.pager {
+  display: flex;
+  justify-content: space-between;
+  margin: $base-line-height 0;
+
+  a { display: inline-block; padding: 0 $line-width * 2; background-color: $gray-dark; }
+  a:hover, a:focus { text-decoration: none; }
+  .pager-prev { margin-right: auto; }
+  .pager-next { margin-left: auto; }
+}

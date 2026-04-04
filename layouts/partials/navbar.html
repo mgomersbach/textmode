@@ -1,0 +1,27 @@
+<nav class="navbar">
+  <div class="container">
+    <a class="navbar-brand" href="{{ .Site.BaseURL }}">{{ .Site.Title }}</a>
+    <input type="checkbox" id="nav-toggle" class="nav-toggle-input" style="display:none" aria-label="Toggle navigation">
+    <span class="nav-toggle-wrap" style="display:none"><label for="nav-toggle" class="nav-toggle-label">[ MENU ]</label></span>
+    <span class="navbar-sep"> | </span>
+    <span class="navbar-nav">
+      {{- range .Site.Menus.main }}
+      <a href="{{ .URL }}"{{ if $.IsMenuCurrent "main" . }} class="active"{{ end }}>{{ .Name }}</a>
+      {{- end }}
+      <span class="scheme-picker" style="display:none">
+        <details class="dropdown">
+          <summary class="scheme-picker-toggle">[ THEME ]</summary>
+          <div class="dropdown-menu scheme-menu">
+            <a href="#" data-scheme="">DOS Default</a>
+            <a href="#" data-scheme="borland">Borland</a>
+            <a href="#" data-scheme="norton">Norton Commander</a>
+            <a href="#" data-scheme="win1">Windows 1.0</a>
+            <a href="#" data-scheme="amber">Amber Terminal</a>
+            <a href="#" data-scheme="green">Green Phosphor</a>
+            <a href="#" data-scheme="ibm">IBM PC DOS</a>
+          </div>
+        </details>
+      </span>
+    </span>
+  </div>
+</nav>

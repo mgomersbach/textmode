@@ -1,0 +1,61 @@
+.clearfix::after { content: ""; display: table; clear: both; }
+
+.hide      { display: none; }
+.show      { display: block; }
+.invisible { visibility: hidden; }
+
+.pull-left  { float: left; }
+.pull-right { float: right; }
+
+.muted { color: $gray; }
+
+.content {
+  margin: $base-line-height 0;
+}
+
+.footer {
+  margin-top: $base-line-height * 2;
+  padding: 0 $line-width;
+  border-top: $border-width solid var(--dos-border-color);
+  color: $gray-dark;
+}
+
+.file-list {
+  width: 100%;
+  margin: 0;
+  border: 0;
+
+  thead th {
+    padding: 0 $line-width;
+    border: 0;
+    border-bottom: $border-width solid var(--dos-border-color);
+    background: var(--dos-window-header-bg);
+    color: var(--dos-window-header-text);
+    font-weight: normal;
+    line-height: $base-line-height;
+    text-align: left;
+  }
+
+  .col-date { width: 12ch; text-align: right; }
+
+  tbody td {
+    padding: 0 $line-width;
+    border: 0;
+    line-height: $base-line-height;
+  }
+
+  .file-entry td a { color: var(--dos-heading); }
+
+  .file-entry:hover {
+    background: var(--dos-link);
+    td, td a { background: transparent; color: var(--dos-bg); }
+  }
+
+  tfoot td {
+    padding: 0 $line-width;
+    border: 0;
+    border-top: $border-width solid var(--dos-border-color);
+    color: var(--dos-text);
+    line-height: $base-line-height;
+  }
+}

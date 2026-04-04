@@ -1,0 +1,40 @@
+@keyframes progress-bar-stripes {
+  from { background-position: 40px 0; }
+  to   { background-position: 0 0; }
+}
+
+.progress {
+  overflow: hidden;
+  height: $base-line-height;
+  margin-bottom: $base-line-height;
+  border: $dos-border-single;
+  border-radius: 0;
+  background: $black;
+}
+
+.progress-bar, .progress .bar {
+  float: left;
+  width: 0%;
+  height: 100%;
+  background: $cyan-dark;
+  color: $white;
+  font-size: $base-font-size;
+  text-align: center;
+  transition: width 0.6s ease;
+}
+
+.progress-striped .bar,
+.progress-striped .progress-bar {
+  background-image: repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(255, 255, 255, 0.15) 10px, rgba(255, 255, 255, 0.15) 20px);
+  background-size: 40px 40px;
+}
+
+.progress.active .bar,
+.progress.active .progress-bar {
+  animation: progress-bar-stripes 2s linear infinite;
+}
+
+.progress-danger .bar  { background: #c43c35; }
+.progress-success .bar { background: #57a957; }
+.progress-info .bar    { background: #339bb9; }
+.progress-warning .bar { background: $orange; }

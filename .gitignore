@@ -1,0 +1,9 @@
+public/
+_gen/
+.hugo_build.lock
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+node_modules/

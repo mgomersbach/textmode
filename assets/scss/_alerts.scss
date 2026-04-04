@@ -1,0 +1,42 @@
+.alert {
+  position: relative;
+  margin-bottom: $base-line-height;
+  padding: $ts $rhs $bs $lhs;
+  border: $border-width solid var(--dos-border-color);
+  border-radius: 0;
+  background-color: var(--dos-alert-bg);
+  color: var(--dos-alert-text);
+  box-shadow: 10px 10px var(--dos-shadow-color);
+}
+
+.alert h4 { margin: 0; color: var(--dos-alert-text); }
+.alert .close { color: var(--dos-alert-text); }
+
+.alert-success {
+  border-color: $green-dark;
+  background-color: $black;
+  color: $green-dark;
+  h4 { color: $green-dark; }
+}
+
+.alert-danger,
+.alert-error {
+  border-color: $red;
+  background-color: $red-dark;
+  color: $white;
+  h4 { color: $white; }
+}
+
+.alert-info {
+  border-color: var(--dos-border-color);
+  background-color: var(--dos-bg);
+  color: var(--dos-text);
+  h4 { color: var(--dos-text); }
+}
+
+.alert-block {
+  padding-top: 14px;
+  padding-bottom: 14px;
+  > p, > ul { margin-bottom: 0; }
+  p + p { margin-top: 5px; }
+}

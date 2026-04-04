@@ -1,0 +1,182 @@
+form {
+  margin: 0 0 $base-line-height;
+}
+
+fieldset {
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
+
+legend {
+  display: block;
+  width: 100%;
+  padding: 0;
+  margin-bottom: $base-line-height;
+  font-size: $base-font-size;
+  line-height: $base-line-height * 2;
+  color: $white;
+  border: 0;
+
+  &::before { content: "## "; }
+  &::after  { content: " ##"; }
+
+  small {
+    font-size: $base-line-height;
+    color: $gray;
+  }
+}
+
+label {
+  display: block;
+  margin-bottom: 5px;
+}
+
+select,
+textarea,
+input[type="text"],
+input[type="password"],
+input[type="datetime"],
+input[type="datetime-local"],
+input[type="date"],
+input[type="month"],
+input[type="time"],
+input[type="week"],
+input[type="number"],
+input[type="email"],
+input[type="url"],
+input[type="search"],
+input[type="tel"],
+input[type="color"] {
+  display: inline-block;
+  height: $base-line-height;
+  padding: 0;
+  margin: ($base-line-height / 2) ($line-width / 2);
+  font-size: $base-font-size;
+  border: $border-width solid $black;
+  line-height: $base-line-height;
+  color: $black;
+  background: $gray;
+  vertical-align: middle;
+  border-radius: 0;
+
+  &:focus {
+    outline: 0;
+    background-color: $yellow;
+    color: $black;
+  }
+}
+
+input, textarea {
+  width: 206px;
+}
+
+textarea {
+  height: auto;
+}
+
+select {
+  width: 220px;
+  border: 1px solid #ccc;
+  background-color: $white;
+}
+
+input[disabled],
+select[disabled],
+textarea[disabled],
+input[readonly],
+select[readonly],
+textarea[readonly] {
+  cursor: not-allowed;
+  background-color: $gray;
+}
+
+.dos-checkbox,
+.dos-radio {
+  display: inline-block;
+  cursor: pointer;
+
+  input {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+  }
+
+  span {
+    &::after {
+      font-family: $font-stack;
+    }
+  }
+}
+
+.dos-checkbox {
+  input:checked ~ span::after {
+    content: '[\2713]';
+    color: $cyan;
+  }
+
+  input:not(:checked) ~ span::after {
+    content: '[ ]';
+    color: $gray;
+  }
+}
+
+.dos-radio {
+  input:checked ~ span::after {
+    content: '(\2022)';
+    color: $cyan;
+  }
+
+  input:not(:checked) ~ span::after {
+    content: '( )';
+    color: $gray;
+  }
+}
+
+.input-mini   { width: 60px; }
+.input-small  { width: 90px; }
+.input-medium { width: 150px; }
+.input-large  { width: 210px; }
+.input-xlarge { width: 270px; }
+.input-xxlarge { width: 530px; }
+
+.form-inline {
+  input, textarea, select {
+    display: inline-block;
+    margin-bottom: 0;
+    vertical-align: middle;
+  }
+
+  label {
+    display: inline-block;
+  }
+}
+
+.form-horizontal {
+  .control-group {
+    margin-bottom: $base-line-height;
+    &::after {
+      content: "";
+      display: table;
+      clear: both;
+    }
+  }
+
+  .control-label {
+    float: left;
+    width: 162px;
+    padding-top: 5px;
+    text-align: right;
+  }
+
+  .controls {
+    margin-left: 182px;
+  }
+}
+
+.help-block {
+  display: block;
+  margin-bottom: $base-line-height / 2;
+  color: lighten($gray, 15%);
+}

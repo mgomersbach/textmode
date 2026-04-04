@@ -1,0 +1,17 @@
+.well {
+  min-height: 20px;
+  padding: $ts $rhs $bs $lhs;
+  margin-bottom: $base-line-height;
+  background-color: var(--dos-well-bg);
+  border: $border-width solid var(--dos-border-color);
+  box-shadow: 10px 10px var(--dos-shadow-color);
+  border-radius: 0;
+}
+
+.well-large {
+  padding: 24px;
+}
+
+.well-small {
+  padding: 9px;
+}

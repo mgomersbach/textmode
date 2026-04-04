@@ -1,0 +1,46 @@
+baseURL = "https://example.com/"
+languageCode = "en"
+title = "TextMode Demo"
+theme = "textmode"
+
+enableRobotsTXT = true
+
+[sitemap]
+  changefreq = "weekly"
+  priority = 0.5
+
+[outputs]
+  home = ["HTML", "RSS"]
+  section = ["HTML", "RSS"]
+
+[markup.goldmark.renderer]
+  unsafe = true
+
+[markup.highlight]
+  style = "solarized-dark"
+  guessSyntax = true
+
+[params]
+  description = "A retro DOS text-mode inspired Hugo theme demo"
+  author = "SysOp"
+  bootAnimation = true    # Enable the DOS boot screen effect
+  # colorScheme = "borland"  # Options: borland, norton, win1, amber, green, ibm
+  # disableJS = true      # Set to fully disable all JS enhancements
+
+[menus]
+  [[menus.main]]
+    name = "Home"
+    url = "/"
+    weight = 1
+  [[menus.main]]
+    name = "Posts"
+    url = "/posts/"
+    weight = 2
+  [[menus.main]]
+    name = "Components"
+    url = "/components/"
+    weight = 3
+  [[menus.main]]
+    name = "About"
+    url = "/about/"
+    weight = 4

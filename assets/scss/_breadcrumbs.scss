@@ -1,0 +1,12 @@
+.breadcrumb {
+  margin: 0 0 $base-line-height;
+  padding: 0 $line-width * 2;
+  border: $dos-border-single;
+  border-radius: 0;
+  background-color: $black;
+
+  &::before { content: ">> "; }
+  > a + a::before,
+  > a + span::before { content: " > "; color: $gray; }
+  > .active { color: $gray; }
+}

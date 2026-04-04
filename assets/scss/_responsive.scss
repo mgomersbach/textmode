@@ -1,0 +1,20 @@
+.visible-phone  { display: none; }
+.visible-tablet { display: none; }
+.visible-desktop { display: inherit; }
+.hidden-phone   { display: inherit; }
+.hidden-tablet  { display: inherit; }
+.hidden-desktop { display: none; }
+
+@media (max-width: 767px) {
+  .visible-phone   { display: inherit; }
+  .hidden-phone    { display: none; }
+  .visible-desktop { display: none; }
+  .hidden-desktop  { display: inherit; }
+}
+
+@media (min-width: 768px) and (max-width: 979px) {
+  .visible-tablet  { display: inherit; }
+  .hidden-tablet   { display: none; }
+  .visible-desktop { display: none; }
+  .hidden-desktop  { display: inherit; }
+}

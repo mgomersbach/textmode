@@ -1,0 +1,25 @@
+[data-tooltip] {
+  position: relative;
+  cursor: help;
+
+  &::after {
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    z-index: 1030;
+    padding: $ts $rhs $bs $lhs;
+    border-radius: 0;
+    background-color: $black;
+    color: $white;
+    font-size: $base-font-size;
+    line-height: $base-line-height;
+    white-space: nowrap;
+    content: attr(data-tooltip);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.15s;
+    transform: translateX(-50%);
+  }
+
+  &:hover::after { opacity: 1; }
+}

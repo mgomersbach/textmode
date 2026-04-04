@@ -1,0 +1,49 @@
+{{- $src := .Get "src" -}}
+{{- $alt := .Get "alt" | default "" -}}
+{{- $caption := .Get "caption" | default "" -}}
+{{- $title := .Get "title" | default $caption -}}
+{{- $link := .Get "link" | default "" -}}
+{{- $width := .Get "width" | default "" -}}
+{{- $height := .Get "height" | default "" -}}
+{{- $attr := .Get "attr" | default "" -}}
+{{- $attrlink := .Get "attrlink" | default "" -}}
+{{- $class := .Get "class" | default "" -}}
+
+{{/* Try to get image from page bundle for Hugo image processing */}}
+{{- $img := .Page.Resources.GetMatch $src -}}
+
+<figure class="dos-figure {{ $class }}">
+  <div class="dos-window">
+    <div class="dos-window-header">{{ with $title }}{{ . }}{{ else }}{{ $src | path.Base | upper }}{{ end }}</div>
+    <div class="dos-window-body dos-figure-body">
+      {{- if $link }}<a href="{{ $link }}">{{ end -}}
+      {{- if $img -}}
+        {{/* Page bundle image - use Hugo image processing */}}
+        {{- $resized := $img -}}
+        {{- if not $width -}}
+          {{- $resized = $img.Resize "800x" -}}
+        {{- end -}}
+        <img src="{{ $resized.RelPermalink }}" alt="{{ $alt }}"
+          {{- with $width }} width="{{ . }}"{{ end }}
+          {{- with $height }} height="{{ . }}"{{ end }}
+          loading="lazy">
+      {{- else -}}
+        {{/* External URL or static file */}}
+        <img src="{{ $src }}" alt="{{ $alt }}"
+          {{- with $width }} width="{{ . }}"{{ end }}
+          {{- with $height }} height="{{ . }}"{{ end }}
+          loading="lazy">
+      {{- end -}}
+      {{- if $link }}</a>{{ end -}}
+    </div>
+  </div>
+  {{- if or $caption $attr }}
+  <figcaption>
+    {{- with $caption }}{{ . | markdownify }}{{ end -}}
+    {{- with $attr }}
+      {{- if $caption }} - {{ end -}}
+      {{- if $attrlink }}<a href="{{ $attrlink }}">{{ end }}{{ . }}{{ if $attrlink }}</a>{{ end -}}
+    {{- end -}}
+  </figcaption>
+  {{- end }}
+</figure>

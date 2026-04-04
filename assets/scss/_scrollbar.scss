@@ -1,0 +1,17 @@
+*::-webkit-scrollbar {
+  width: $line-width;
+  background: $black;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: $gray;
+}
+
+*::-webkit-scrollbar-track {
+  background: $gray-dark;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: $gray $black;
+}

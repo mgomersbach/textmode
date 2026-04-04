@@ -1,0 +1,60 @@
+.dos-window {
+  position: relative;
+  margin-bottom: $base-line-height;
+  padding: 1px;
+  border: 6px double var(--dos-border-color);
+  background-color: var(--dos-window-bg);
+  color: var(--dos-text);
+  box-shadow: 10px 10px var(--dos-shadow-color);
+}
+
+.dos-window-header {
+  padding: 2px $line-width;
+  background: var(--dos-window-header-bg);
+  color: var(--dos-window-header-text);
+  font-weight: normal;
+  text-align: center;
+}
+
+.dos-window-body {
+  padding: $ts $rhs $bs $lhs;
+}
+
+.dos-panel {
+  margin-bottom: $base-line-height;
+  border: $border-width solid var(--dos-border-color);
+  background-color: var(--dos-window-bg);
+  box-shadow: 10px 10px var(--dos-shadow-color);
+}
+
+.dos-panel-header {
+  padding: 2px $line-width;
+  background: var(--dos-window-header-bg);
+  color: var(--dos-window-header-text);
+  text-align: center;
+}
+
+.dos-panel-body {
+  padding: $ts $rhs $bs $lhs;
+  color: var(--dos-text);
+}
+
+fieldset {
+  position: relative;
+  margin-bottom: $base-line-height;
+  padding: $ts $rhs $bs $lhs;
+  border: 6px double var(--dos-border-color);
+}
+
+fieldset legend {
+  padding: 0 $line-width;
+  background-color: var(--dos-bg);
+  color: var(--dos-heading);
+}
+
+.dos-border-single { border: $border-width solid var(--dos-border-color); }
+.dos-border-double { border: 6px double var(--dos-border-color); }
+.dos-border-dashed { border: $border-width dashed var(--dos-border-color); }
+.dos-border-dotted { border: $border-width dotted var(--dos-border-color); }
+.dos-shadow        { box-shadow: 10px 10px var(--dos-shadow-color); }
+.dos-no-shadow     { box-shadow: none; }
