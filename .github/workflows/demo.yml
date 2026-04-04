@@ -45,15 +45,18 @@ jobs:
               const browser = await chromium.launch();
               for (const [file, w, h] of [['images/screenshot.png', 1500, 1000], ['images/tn.png', 900, 600]]) {
                 const page = await browser.newPage({ viewport: { width: w, height: h } });
-                await page.goto('http://localhost:8080', { waitUntil: 'domcontentloaded' });
+                await page.goto('http://localhost:8080', { waitUntil: 'networkidle' });
                 await page.evaluate(() => {
                   document.body.style.visibility = 'visible';
+                  document.body.style.backgroundColor = '#000084';
                   var el = document.getElementById('dos-boot-wrap');
                   if (el) el.remove();
                   el = document.getElementById('dos-boot-cursor');
                   if (el) el.remove();
+                  var cursor = document.querySelector('.dos-cursor');
+                  if (cursor) cursor.remove();
                 });
-                await page.waitForTimeout(500);
+                await page.waitForTimeout(2000);
                 await page.screenshot({ path: file });
                 await page.close();
               }
