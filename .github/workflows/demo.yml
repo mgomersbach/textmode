@@ -39,17 +39,27 @@ jobs:
           npx serve public -l 8080 &
           for i in $(seq 1 30); do curl -s http://localhost:8080 > /dev/null && break || sleep 1; done
 
-          npx playwright screenshot \
-            --viewport-size="1500,1000" \
-            --wait-for-timeout=2000 \
-            http://localhost:8080 \
-            ../images/screenshot.png
-
-          npx playwright screenshot \
-            --viewport-size="900,600" \
-            --wait-for-timeout=2000 \
-            http://localhost:8080 \
-            ../images/tn.png
+          node -e "
+            const { chromium } = require('playwright');
+            (async () => {
+              const browser = await chromium.launch();
+              for (const [file, w, h] of [['../images/screenshot.png', 1500, 1000], ['../images/tn.png', 900, 600]]) {
+                const page = await browser.newPage({ viewport: { width: w, height: h } });
+                await page.goto('http://localhost:8080', { waitUntil: 'domcontentloaded' });
+                await page.evaluate(() => {
+                  document.body.style.visibility = 'visible';
+                  var el = document.getElementById('dos-boot-wrap');
+                  if (el) el.remove();
+                  el = document.getElementById('dos-boot-cursor');
+                  if (el) el.remove();
+                });
+                await page.waitForTimeout(500);
+                await page.screenshot({ path: file });
+                await page.close();
+              }
+              await browser.close();
+            })();
+          "
 
           kill %1 || true
 
