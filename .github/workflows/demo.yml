@@ -37,7 +37,7 @@ jobs:
         run: |
           # Serve the built site in background
           npx serve public -l 8080 &
-          sleep 2
+          for i in $(seq 1 30); do curl -s http://localhost:8080 > /dev/null && break || sleep 1; done
 
           npx playwright screenshot \
             --viewport-size="1500,1000" \
