@@ -5,11 +5,13 @@
 </head>
 <body{{ with .Site.Params.colorScheme }} class="scheme-{{ . }}"{{ end }}{{ if .Site.Params.bootAnimation }} style="visibility: hidden"{{ end }}>
   <noscript><style>body { visibility: visible !important; }</style></noscript>
-  {{- partial "navbar.html" . -}}
-  <main class="container">
-    {{- block "main" . }}{{ end -}}
-  </main>
-  {{- partial "footer.html" . -}}
+  <div class="dos-page-scroll">
+    {{- partial "navbar.html" . -}}
+    <main class="container">
+      {{- block "main" . }}{{ end -}}
+    </main>
+    {{- partial "footer.html" . -}}
+  </div>
   {{- if not .Site.Params.disableJS }}
   {{ $js := resources.Get "js/textmode.js" | minify | fingerprint }}
   <script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}"></script>

@@ -82,10 +82,7 @@ ECHO Goodbye!
 
 Every DOS system had these two critical files:
 
-<div class="dos-window">
-  <div class="dos-window-header">C:\CONFIG.SYS</div>
-  <div class="dos-window-body">
-
+{{< dos-window title="C:\\CONFIG.SYS" >}}
 ```ini
 DEVICE=C:\DOS\HIMEM.SYS
 DEVICE=C:\DOS\EMM386.EXE NOEMS
@@ -94,14 +91,9 @@ FILES=40
 BUFFERS=20
 LASTDRIVE=Z
 ```
+{{< /dos-window >}}
 
-  </div>
-</div>
-
-<div class="dos-window">
-  <div class="dos-window-header">C:\AUTOEXEC.BAT</div>
-  <div class="dos-window-body">
-
+{{< dos-window title="C:\\AUTOEXEC.BAT" >}}
 ```batch
 @ECHO OFF
 PATH C:\DOS;C:\WINDOWS;C:\TOOLS
@@ -111,18 +103,16 @@ DOSKEY
 MOUSE.COM
 C:\DOS\SMARTDRV.EXE
 ```
-
-  </div>
-</div>
+{{< /dos-window >}}
 
 ## Pro Tips
 
-<div class="well">
-<strong>Tip:</strong> Use <code>DOSKEY</code> to get command history with the up/down arrow keys. Without it, you're retyping everything.
-</div>
+{{< well >}}
+**Tip:** Use `DOSKEY` to get command history with the up/down arrow keys. Without it, you're retyping everything.
+{{< /well >}}
 
-<div class="well">
-<strong>Tip:</strong> The <code>PROMPT $P$G</code> command shows the current directory in your prompt. The default <code>C&gt;</code> tells you nothing about where you are.
-</div>
+{{< well >}}
+**Tip:** The `PROMPT $P$G` command shows the current directory in your prompt. The default `C>` tells you nothing about where you are.
+{{< /well >}}
 
 For more DOS nostalgia, visit the [FreeDOS Project](https://www.freedos.org/) - a complete, free DOS-compatible operating system.

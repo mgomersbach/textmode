@@ -1,0 +1,4 @@
+<div class="dos-panel">
+  <div class="dos-panel-header">{{ .Get "title" | default "" }}</div>
+  <div class="dos-panel-body">{{ .Inner | markdownify }}</div>
+</div>
