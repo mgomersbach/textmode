@@ -1,0 +1,19 @@
+from_latest_tag = true
+generate_mono_repository_global_tag = false
+branch_whitelist = ["main"]
+tag_prefix = "v"
+
+[changelog]
+path = "CHANGELOG.md"
+authors = [{ signature = "Mark Gomersbach", username = "mgomersbach" }]
+
+[bump_profiles]
+
+[commit_types]
+feat = { changelog_title = "Features" }
+fix = { changelog_title = "Bug Fixes" }
+style = { changelog_title = "Styling" }
+refactor = { changelog_title = "Refactoring" }
+docs = { changelog_title = "Documentation" }
+chore = { changelog_title = "Miscellaneous" }
+ci = { changelog_title = "CI/CD", omit_from_changelog = true }
