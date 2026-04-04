@@ -1,6 +1,6 @@
 from_latest_tag = true
 generate_mono_repository_global_tag = false
-branch_whitelist = ["main"]
+branch_whitelist = ["master"]
 tag_prefix = "v"
 
 [changelog]
