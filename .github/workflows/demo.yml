@@ -36,8 +36,9 @@ jobs:
 
       - name: Serve site and take screenshots
         run: |
-          npx serve exampleSite/public -l 8080 &
-          for i in $(seq 1 30); do curl -s http://localhost:8080 > /dev/null && break || sleep 1; done
+          mkdir -p /tmp/site/textmode && cp -r exampleSite/public/* /tmp/site/textmode/
+          npx serve /tmp/site -l 8080 &
+          for i in $(seq 1 30); do curl -s http://localhost:8080/textmode/ > /dev/null && break || sleep 1; done
 
           node -e "
             const { chromium } = require('playwright');
@@ -45,7 +46,7 @@ jobs:
               const browser = await chromium.launch();
               for (const [file, w, h] of [['images/screenshot.png', 1500, 1000], ['images/tn.png', 900, 600]]) {
                 const page = await browser.newPage({ viewport: { width: w, height: h } });
-                await page.goto('http://localhost:8080', { waitUntil: 'networkidle' });
+                await page.goto('http://localhost:8080/textmode/', { waitUntil: 'networkidle' });
                 await page.evaluate(() => {
                   document.body.removeAttribute('style');
                   document.body.style.setProperty('visibility', 'visible', 'important');
