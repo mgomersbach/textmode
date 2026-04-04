@@ -1,6 +1,7 @@
-from_latest_tag = true
+from_latest_tag = false
+ignore_merge_commits = true
 generate_mono_repository_global_tag = false
-branch_whitelist = ["main"]
+branch_whitelist = ["master"]
 tag_prefix = "v"
 
 [changelog]

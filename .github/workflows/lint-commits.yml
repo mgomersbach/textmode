@@ -2,7 +2,7 @@ name: Lint Commits
 
 on:
   pull_request:
-    branches: [main]
+    branches: [master]
 
 jobs:
   check:
@@ -16,3 +16,4 @@ jobs:
         uses: cocogitto/cocogitto-action@v3
         with:
           check: true
+          check-latest-tag-only: true
