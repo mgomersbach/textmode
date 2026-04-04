@@ -30,20 +30,20 @@ jobs:
         run: hugo --minify --themesDir ../.. --baseURL "https://mgomersbach.github.io/textmode/"
 
       - name: Install Playwright
-        run: npx playwright install --with-deps chromium
+        run: |
+          npm install playwright
+          npx playwright install --with-deps chromium
 
       - name: Serve site and take screenshots
-        working-directory: exampleSite
         run: |
-          # Serve the built site in background
-          npx serve public -l 8080 &
+          npx serve exampleSite/public -l 8080 &
           for i in $(seq 1 30); do curl -s http://localhost:8080 > /dev/null && break || sleep 1; done
 
           node -e "
             const { chromium } = require('playwright');
             (async () => {
               const browser = await chromium.launch();
-              for (const [file, w, h] of [['../images/screenshot.png', 1500, 1000], ['../images/tn.png', 900, 600]]) {
+              for (const [file, w, h] of [['images/screenshot.png', 1500, 1000], ['images/tn.png', 900, 600]]) {
                 const page = await browser.newPage({ viewport: { width: w, height: h } });
                 await page.goto('http://localhost:8080', { waitUntil: 'domcontentloaded' });
                 await page.evaluate(() => {
