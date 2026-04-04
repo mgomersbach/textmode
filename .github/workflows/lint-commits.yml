@@ -12,9 +12,10 @@ jobs:
         with:
           fetch-depth: 0
           fetch-tags: true
+          ref: ${{ github.event.pull_request.head.sha }}
 
       - name: Check conventional commits
-        uses: cocogitto/cocogitto-action@v3
+        uses: cocogitto/cocogitto-action@v4
         with:
-          check: true
-          check-latest-tag-only: true
+          command: check
+          args: origin/master..HEAD
