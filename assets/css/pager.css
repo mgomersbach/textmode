@@ -1,0 +1,23 @@
+.pager {
+  display: flex;
+  justify-content: space-between;
+  margin: var(--dos-line-height) 0;
+}
+
+.pager a {
+  display: inline-block;
+  padding: 0 calc(var(--dos-line-width) * 2);
+  background-color: var(--dos-gray-dark);
+}
+
+.pager a:hover, .pager a:focus {
+  text-decoration: none;
+}
+
+.pager .pager-prev {
+  margin-right: auto;
+}
+
+.pager .pager-next {
+  margin-left: auto;
+}

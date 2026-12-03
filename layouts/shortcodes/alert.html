@@ -1,1 +1,1 @@
-<div class="alert{{ with .Get "type" }} alert-{{ . }}{{ end }}">{{ if .Get "dismiss" }}<button class="close">&times;</button>{{ end }}{{ .Inner | markdownify }}</div>
+<div class="alert{{ with .Get "type" }} alert-{{ . }}{{ end }}">{{ if .Get "dismiss" }}<button class="close" type="button" aria-label="Dismiss" style="display:none">&times;</button>{{ end }}{{ .Inner | markdownify }}</div>

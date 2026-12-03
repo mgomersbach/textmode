@@ -18,12 +18,11 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - uses: peaceiris/actions-hugo@v3
         with:
-          hugo-version: "0.147.7"
-          extended: true
+          hugo-version: "0.171.0"
 
       - name: Build demo site
         working-directory: exampleSite
@@ -75,15 +74,15 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add images/screenshot.png images/tn.png
-          git diff --staged --quiet || git commit -m "Update theme screenshots [skip ci]"
-          git push || true
+          git diff --staged --quiet || git commit -m "chore(screenshots): update theme screenshots [skip ci]"
+          git pull --rebase origin master && git push || true
 
       - name: Setup Pages
         id: pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
 
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: exampleSite/public
 
@@ -96,4 +95,4 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5

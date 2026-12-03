@@ -1,13 +1,14 @@
 <!DOCTYPE html>
-<html lang="{{ .Site.LanguageCode | default "en" }}">
+<html lang="{{ .Site.Language.Locale | default "en" }}"{{ with .Site.Params.colorScheme }} class="scheme-{{ . }}"{{ end }}>
 <head>
   {{- partial "head.html" . -}}
 </head>
-<body{{ with .Site.Params.colorScheme }} class="scheme-{{ . }}"{{ end }}{{ if .Site.Params.bootAnimation }} style="visibility: hidden"{{ end }}>
+<body{{ if .Site.Params.bootAnimation }} style="visibility: hidden"{{ end }}>
   <noscript><style>body { visibility: visible !important; }</style></noscript>
+  <a class="skip-link" href="#main">Skip to content</a>
   <div class="dos-page-scroll">
     {{- partial "navbar.html" . -}}
-    <main class="container">
+    <main id="main" class="container">
       {{- block "main" . }}{{ end -}}
     </main>
     {{- partial "footer.html" . -}}

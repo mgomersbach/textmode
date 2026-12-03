@@ -1,0 +1,213 @@
+.dos-window {
+  position: relative;
+  margin-bottom: var(--dos-line-height);
+  padding: 1px;
+  border: 6px double var(--dos-border-color);
+  background-color: var(--dos-window-bg);
+  color: var(--dos-text);
+  box-shadow: 10px 10px var(--dos-shadow-color);
+}
+
+.dos-window-header {
+  position: relative;
+  padding: 2px var(--dos-line-width);
+  background: var(--dos-window-header-bg);
+  color: var(--dos-window-header-text);
+  font-weight: normal;
+  text-align: center;
+}
+
+.dos-window-body {
+  padding: var(--dos-pad-t) var(--dos-pad-r) var(--dos-pad-b) var(--dos-pad-l);
+}
+
+.dos-window-toggle {
+  display: none;
+}
+
+.dos-window-toggle-label {
+  position: absolute;
+  top: 2px;
+  right: var(--dos-line-width);
+  cursor: pointer;
+  color: var(--dos-window-header-text);
+}
+
+.dos-window-toggle-label:hover {
+  color: var(--dos-link);
+}
+
+.dos-window-toggle-label::after {
+  content: "\25B2";
+}
+
+.dos-window-toggle:checked ~ .dos-window-header .dos-window-toggle-label::after {
+  content: "\25BC";
+}
+
+.dos-window-toggle:checked ~ .dos-window-body,
+.dos-window-toggle:checked ~ .dos-window-scroll {
+  display: none;
+}
+
+.dos-panel {
+  margin-bottom: var(--dos-line-height);
+  border: var(--dos-border-width) solid var(--dos-border-color);
+  background-color: var(--dos-window-bg);
+  box-shadow: 10px 10px var(--dos-shadow-color);
+}
+
+.dos-panel-header {
+  padding: 2px var(--dos-line-width);
+  background: var(--dos-window-header-bg);
+  color: var(--dos-window-header-text);
+  text-align: center;
+}
+
+.dos-panel-body {
+  padding: var(--dos-pad-t) var(--dos-pad-r) var(--dos-pad-b) var(--dos-pad-l);
+  color: var(--dos-text);
+}
+
+fieldset {
+  position: relative;
+  margin-bottom: var(--dos-line-height);
+  padding: var(--dos-pad-t) var(--dos-pad-r) var(--dos-pad-b) var(--dos-pad-l);
+  border: 6px double var(--dos-border-color);
+}
+
+fieldset legend {
+  padding: 0 var(--dos-line-width);
+  background-color: var(--dos-bg);
+  color: var(--dos-heading);
+}
+
+.dos-page-scroll {
+  overflow-y: auto;
+}
+
+.dos-page-scroll.dos-scroll-active {
+  overflow: hidden;
+  padding: 0;
+}
+
+.dos-page-scroll .dos-scroll-wrapper {
+  height: 100vh;
+}
+
+body:has(.dos-page-scroll.dos-scroll-active) {
+  overflow: hidden;
+}
+
+.dos-window-scroll {
+  max-height: 200px;
+  overflow-y: auto;
+  padding: var(--dos-pad-t) var(--dos-pad-r) var(--dos-pad-b) var(--dos-pad-l);
+}
+
+.dos-scroll-active {
+  overflow: hidden;
+  padding: 0;
+}
+
+.dos-scroll-wrapper {
+  display: flex;
+  max-height: inherit;
+  height: 200px;
+}
+
+.dos-scroll-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--dos-pad-t) var(--dos-pad-r) var(--dos-pad-b) var(--dos-pad-l);
+  scrollbar-width: none;
+}
+
+.dos-scroll-content::-webkit-scrollbar {
+  display: none;
+}
+
+.dos-scroll-bar {
+  display: flex;
+  flex-direction: column;
+  width: var(--dos-char-width);
+  background: var(--dos-black);
+  color: var(--dos-gray);
+  font-family: var(--dos-font);
+  font-size: var(--dos-font-size);
+  line-height: var(--dos-line-height);
+  user-select: none;
+}
+
+.dos-scroll-btn {
+  width: var(--dos-char-width);
+  height: var(--dos-line-height);
+  background: var(--dos-gray);
+  color: var(--dos-black);
+  text-align: center;
+  line-height: var(--dos-line-height);
+  cursor: pointer;
+}
+
+.dos-scroll-btn:hover {
+  background: var(--dos-white);
+}
+
+.dos-scroll-track {
+  position: relative;
+  flex: 1;
+  background: var(--dos-gray-dark);
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.dos-scroll-track-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: repeating-linear-gradient(0deg, transparent 0px, transparent 1px, rgba(187, 187, 187, 0.3) 1px, rgba(187, 187, 187, 0.3) 2px);
+}
+
+.dos-scroll-thumb {
+  position: absolute;
+  width: 100%;
+  background: var(--dos-gray);
+  color: var(--dos-gray);
+  text-align: center;
+  cursor: grab;
+  min-height: var(--dos-line-height);
+}
+
+.dos-scroll-thumb:hover {
+  background: var(--dos-white);
+}
+
+.dos-scroll-thumb:active {
+  cursor: grabbing;
+}
+
+.dos-border-single {
+  border: var(--dos-border-width) solid var(--dos-border-color);
+}
+
+.dos-border-double {
+  border: 6px double var(--dos-border-color);
+}
+
+.dos-border-dashed {
+  border: var(--dos-border-width) dashed var(--dos-border-color);
+}
+
+.dos-border-dotted {
+  border: var(--dos-border-width) dotted var(--dos-border-color);
+}
+
+.dos-shadow {
+  box-shadow: 10px 10px var(--dos-shadow-color);
+}
+
+.dos-no-shadow {
+  box-shadow: none;
+}

@@ -1,0 +1,27 @@
+[data-tooltip] {
+  position: relative;
+  cursor: help;
+}
+
+[data-tooltip]::after {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  z-index: 1030;
+  padding: var(--dos-pad-t) var(--dos-pad-r) var(--dos-pad-b) var(--dos-pad-l);
+  border-radius: 0;
+  background-color: var(--dos-black);
+  color: var(--dos-white);
+  font-size: var(--dos-font-size);
+  line-height: var(--dos-line-height);
+  white-space: nowrap;
+  content: attr(data-tooltip);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s;
+  transform: translateX(-50%);
+}
+
+[data-tooltip]:hover::after {
+  opacity: 1;
+}

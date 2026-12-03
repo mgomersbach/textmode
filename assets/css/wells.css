@@ -1,0 +1,17 @@
+.well {
+  min-height: 20px;
+  padding: var(--dos-pad-t) var(--dos-pad-r) var(--dos-pad-b) var(--dos-pad-l);
+  margin-bottom: var(--dos-line-height);
+  background-color: var(--dos-well-bg);
+  border: var(--dos-border-width) solid var(--dos-border-color);
+  box-shadow: 10px 10px var(--dos-shadow-color);
+  border-radius: 0;
+}
+
+.well-large {
+  padding: 24px;
+}
+
+.well-small {
+  padding: 9px;
+}

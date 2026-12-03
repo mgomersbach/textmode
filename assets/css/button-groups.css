@@ -1,0 +1,26 @@
+.btn-group {
+  position: relative;
+  display: inline-flex;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.btn-group > .btn {
+  position: relative;
+  border-radius: 0;
+}
+
+.btn-group > .btn + .btn {
+  margin-left: -1px;
+}
+
+.btn-group + .btn-group {
+  margin-left: 0;
+}
+
+.btn-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: var(--dos-line-height) 0;
+}

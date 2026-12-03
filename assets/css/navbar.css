@@ -1,0 +1,89 @@
+.navbar {
+  overflow: visible;
+  margin-bottom: var(--dos-line-height);
+  background: var(--dos-navbar-bg);
+}
+
+.navbar .container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  min-height: var(--dos-line-height);
+  padding-left: var(--dos-char-width);
+  padding-right: var(--dos-char-width);
+}
+
+.navbar-brand {
+  display: block;
+  margin-left: calc(-1 * var(--dos-line-width));
+  padding: 0 var(--dos-line-width);
+  color: var(--dos-navbar-brand);
+  font-size: var(--dos-font-size);
+  text-decoration: none;
+}
+
+.navbar-brand:hover, .navbar-brand:focus {
+  background: transparent;
+  text-decoration: none;
+}
+
+.navbar-sep {
+  display: none;
+}
+
+.nav-toggle-input {
+  display: none;
+}
+
+.nav-toggle-wrap {
+  display: none;
+}
+
+.nav-toggle-label {
+  color: var(--dos-navbar-text);
+  cursor: pointer;
+}
+
+.navbar-nav {
+  display: flex;
+  margin: 0 0 0 auto;
+  padding: 0;
+}
+
+.navbar-nav > a {
+  display: block;
+  padding: 0 var(--dos-line-width);
+  color: var(--dos-navbar-text);
+  text-decoration: none;
+}
+
+.navbar-nav > a::first-letter {
+  color: var(--dos-red-dark);
+}
+
+.navbar-nav > a:hover, .navbar-nav > a:focus {
+  background: var(--dos-navbar-text);
+  color: var(--dos-navbar-bg);
+}
+
+.navbar-nav > a.active {
+  opacity: 0.7;
+}
+
+@media (max-width: 979px) {
+  .nav-toggle-wrap {
+    display: block !important;
+    margin-left: auto;
+  }
+  .navbar-sep {
+    display: none;
+  }
+  .navbar-nav {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+  }
+  .nav-toggle-input:checked ~ .navbar-nav {
+    display: flex;
+  }
+}

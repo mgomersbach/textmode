@@ -1,0 +1,23 @@
+.close {
+  float: right;
+  color: var(--dos-black);
+  font-size: var(--dos-font-size);
+  font-weight: normal;
+  line-height: var(--dos-line-height);
+  opacity: 0.5;
+}
+
+.close:hover, .close:focus {
+  color: var(--dos-black);
+  text-decoration: none;
+  cursor: pointer;
+  opacity: 1;
+}
+
+button.close {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  appearance: none;
+}

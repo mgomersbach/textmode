@@ -1,0 +1,53 @@
+.dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+details.dropdown > summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+details.dropdown > summary::-webkit-details-marker {
+  display: none;
+}
+
+details.dropdown > .dropdown-menu {
+  display: none;
+}
+
+details.dropdown[open] > .dropdown-menu {
+  display: block;
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: var(--dos-z-dropdown);
+  min-width: 160px;
+  margin: 0;
+  padding: 0;
+  border: var(--dos-border-width) solid var(--dos-border-color);
+  background-color: var(--dos-navbar-bg);
+  color: var(--dos-navbar-text);
+  box-shadow: 10px 10px var(--dos-shadow-color);
+}
+
+.dropdown-menu > a {
+  display: block;
+  padding: 0 var(--dos-line-width);
+  color: var(--dos-navbar-text);
+  white-space: nowrap;
+}
+
+.dropdown-menu > a:hover, .dropdown-menu > a:focus {
+  background-color: var(--dos-window-bg);
+  color: var(--dos-heading);
+}
+
+.dropdown-menu .divider {
+  margin: 0;
+  border: 0;
+  border-bottom: var(--dos-border-width) solid var(--dos-border-color);
+}

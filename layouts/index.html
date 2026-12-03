@@ -1,28 +1,13 @@
 {{ define "main" }}
-{{ $posts := where .Site.RegularPages "Section" "posts" }}
-{{ if $posts }}
+{{- $posts := where site.RegularPages "Section" "in" site.Params.mainSections }}
+{{- with $posts }}
 <div class="dos-window">
   <div class="dos-window-header">Recent Posts</div>
   <div class="dos-window-body">
-    <table class="file-list">
-      <thead>
-        <tr><th class="col-name">Name</th><th class="col-date">Date</th></tr>
-      </thead>
-      <tbody>
-        {{- range first 10 $posts }}
-        <tr class="file-entry">
-          <td><a href="{{ .Permalink }}">{{ .Title }}</a></td>
-          <td class="col-date">{{ with .Date }}{{ .Format "2006-01-02" }}{{ end }}</td>
-        </tr>
-        {{- end }}
-      </tbody>
-      <tfoot>
-        <tr><td colspan="2">{{ len $posts }} file(s)</td></tr>
-      </tfoot>
-    </table>
+    {{ partial "file-list.html" (dict "pages" (first 10 .) "total" (len .)) }}
   </div>
 </div>
-{{ end }}
+{{- end }}
 
 {{ .Content }}
 {{ end }}

@@ -1,6 +1,8 @@
 ---
 title: "Hello World"
 date: 2026-04-04
+description: "The first post on the TextMode demo, with code samples in several languages."
+tags: ["demo", "code"]
 ---
 
 This is the first post on the TextMode demo site.

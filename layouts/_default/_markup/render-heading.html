@@ -1,0 +1,5 @@
+{{- /* h3 gets ">>> title <<<" from CSS; spell it out for text browsers too. */ -}}
+<h{{ .Level }} id="{{ .Anchor }}"{{ range $k, $v := .Attributes }}{{ if ne $k "id" }} {{ $k }}="{{ $v }}"{{ end }}{{ end }}>
+  {{- if eq .Level 3 }}<span class="tb-only">&gt;&gt;&gt; </span>{{ end }}{{ .Text }}{{ if eq .Level 3 }}<span class="tb-only"> &lt;&lt;&lt;</span>{{ end -}}
+</h{{ .Level }}>
+{{- /**/ -}}

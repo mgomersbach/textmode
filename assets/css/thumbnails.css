@@ -1,0 +1,38 @@
+.thumbnails {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--dos-grid-gutter);
+  margin-left: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.thumbnails > li {
+  margin-bottom: var(--dos-line-height);
+  padding: 0;
+}
+
+.thumbnail {
+  display: block;
+  margin: 4px 3px;
+  padding: 3px 6px;
+  border: 1px solid #ddd;
+  border-radius: 0;
+  line-height: var(--dos-line-height);
+}
+
+a.thumbnail:hover,
+a.thumbnail:focus {
+  border-color: var(--dos-yellow);
+}
+
+.thumbnail > img {
+  display: block;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+.thumbnail .caption {
+  padding: 9px;
+  color: var(--dos-gray);
+}

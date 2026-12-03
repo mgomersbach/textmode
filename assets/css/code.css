@@ -1,0 +1,98 @@
+code, pre {
+  padding: 0;
+  border-radius: 0;
+  font-family: var(--dos-code-font);
+  font-size: var(--dos-font-size);
+}
+
+code {
+  padding: 0 2px;
+  border: 0;
+  background-color: var(--dos-black);
+  color: var(--dos-white);
+  white-space: nowrap;
+}
+
+pre {
+  display: block;
+  margin: 0 0 var(--dos-line-height);
+  padding: var(--dos-pad-t) var(--dos-pad-r) var(--dos-pad-b) var(--dos-pad-l);
+  border: var(--dos-border-single);
+  background-color: var(--dos-black);
+  font-size: var(--dos-font-size);
+  font-weight: normal;
+  line-height: var(--dos-line-height);
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  word-break: break-all;
+  box-shadow: var(--dos-shadow);
+}
+
+pre code {
+  padding: 0;
+  border: 0;
+  background-color: transparent;
+  color: inherit;
+  white-space: pre-wrap;
+}
+
+.highlight {
+  position: relative;
+  margin-bottom: var(--dos-line-height);
+}
+
+.highlight pre {
+  margin-bottom: 0;
+}
+
+.pre-scrollable {
+  max-height: 340px;
+  overflow-y: scroll;
+}
+
+.code-copy-btn {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 1;
+  padding: 0 var(--dos-line-width);
+  border: 0;
+  border-left: var(--dos-border-single);
+  border-bottom: var(--dos-border-single);
+  background: var(--dos-gray);
+  color: var(--dos-black);
+  font-family: var(--dos-font);
+  font-size: var(--dos-font-size);
+  line-height: var(--dos-line-height);
+  cursor: pointer;
+}
+
+.code-copy-btn:hover {
+  background: var(--dos-white);
+  color: var(--dos-black);
+}
+
+.line-copied {
+  background: var(--dos-gray-dark) !important;
+}
+
+.line-copied-tip {
+  position: absolute;
+  right: var(--dos-line-width);
+  z-index: 1;
+  padding: 0 var(--dos-line-width);
+  background: var(--dos-gray);
+  color: var(--dos-black);
+  font-family: var(--dos-font);
+  font-size: var(--dos-font-size);
+  line-height: var(--dos-line-height);
+  pointer-events: none;
+}
+
+.code-line {
+  cursor: pointer;
+}
+
+.code-line:hover {
+  background: rgba(255, 255, 255, 0.08);
+}

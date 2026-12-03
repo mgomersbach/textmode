@@ -1,0 +1,101 @@
+.btn {
+  display: inline-block;
+  margin-bottom: var(--dos-line-height);
+  padding: 0 var(--dos-line-width);
+  border: 0;
+  border-radius: 0;
+  background: var(--dos-btn-bg);
+  color: var(--dos-btn-text);
+  font-size: var(--dos-font-size);
+  line-height: var(--dos-line-height);
+  text-align: center;
+  vertical-align: middle;
+  cursor: default;
+  box-shadow: var(--dos-line-width) var(--dos-half-line) 0 var(--dos-shadow-color);
+}
+
+.btn::before {
+  content: "< ";
+}
+
+.btn::after {
+  content: " >";
+}
+
+.btn:hover, .btn:focus {
+  outline: 0;
+  background: var(--dos-gray-dark);
+  color: var(--dos-heading);
+  text-decoration: none;
+}
+
+.btn:hover::before, .btn:hover::after {
+  color: var(--dos-heading);
+}
+
+.btn.active, .btn:active {
+  outline: 0;
+  box-shadow: none;
+  transform: translate(var(--dos-half-line), var(--dos-half-line));
+}
+
+.btn.disabled, .btn[disabled] {
+  cursor: default;
+  box-shadow: none;
+  opacity: 0.65;
+}
+
+.btn-primary {
+  background: var(--dos-btn-bg);
+  color: var(--dos-btn-text);
+}
+
+.btn-warning {
+  background: #f57a00;
+}
+
+.btn-danger {
+  background: #ee5f5b;
+}
+
+.btn-success {
+  background: #62c462;
+}
+
+.btn-info {
+  background: #5bc0de;
+}
+
+.btn-inverse {
+  background: #444;
+  color: var(--dos-white);
+}
+
+.btn-block {
+  display: block;
+  width: 100%;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.btn-block + .btn-block {
+  margin-top: 5px;
+}
+
+.btn-link {
+  border-color: transparent;
+  background-color: transparent;
+  color: var(--dos-link);
+  cursor: pointer;
+  box-shadow: none;
+}
+
+.btn-link:hover, .btn-link:focus {
+  background-color: var(--dos-green-dark);
+  color: var(--dos-link);
+  text-decoration: none;
+}
+
+.btn-link.disabled:hover, .btn-link.disabled:focus, .btn-link[disabled]:hover, .btn-link[disabled]:focus {
+  color: var(--dos-gray-dark);
+}

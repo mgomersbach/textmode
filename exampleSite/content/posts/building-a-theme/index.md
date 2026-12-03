@@ -1,9 +1,11 @@
 ---
 title: "Building a DOS Theme for Hugo"
 date: 2026-04-03
+description: "How the TextMode theme recreates a DOS text-mode look in Hugo."
+tags: ["hugo", "css"]
 ---
 
-This post documents the process of creating a text-mode Hugo theme from scratch - no Bootstrap, no npm, just Hugo and SCSS.
+This post documents the process of creating a text-mode Hugo theme from scratch - no Bootstrap, no npm, just Hugo and plain CSS.
 
 ## Design Decisions
 

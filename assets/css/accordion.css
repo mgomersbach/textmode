@@ -1,0 +1,43 @@
+.accordion {
+  margin-bottom: var(--dos-line-height);
+}
+
+.accordion details {
+  margin-bottom: 2px;
+  border: var(--dos-border-single);
+  border-radius: 0;
+}
+
+.accordion summary {
+  display: block;
+  padding: 0 var(--dos-line-width);
+  background: var(--dos-gray);
+  color: var(--dos-black);
+  list-style: none;
+  cursor: pointer;
+}
+
+.accordion summary::-webkit-details-marker {
+  display: none;
+}
+
+.accordion summary::before {
+  content: "[+] ";
+}
+
+.accordion summary:hover {
+  background: var(--dos-black);
+  color: var(--dos-gray);
+}
+
+.accordion details[open] > summary {
+  border-bottom: var(--dos-border-single);
+}
+
+.accordion details[open] > summary::before {
+  content: "[-] ";
+}
+
+.accordion .accordion-body {
+  padding: var(--dos-pad-t) var(--dos-pad-r) var(--dos-pad-b) var(--dos-pad-l);
+}

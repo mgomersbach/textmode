@@ -1,0 +1,5 @@
+{{- /* Plain-text page description for meta tags: front matter, else summary, else site default. */ -}}
+{{- $d := .Description -}}
+{{- if not $d }}{{ $d = .Summary | plainify | htmlUnescape }}{{ end -}}
+{{- if not $d }}{{ $d = site.Params.description }}{{ end -}}
+{{- return (replaceRE `\s+` " " $d | strings.TrimSpace | truncate 160) -}}

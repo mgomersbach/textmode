@@ -1,24 +1,11 @@
 {{ define "main" }}
+{{- $pager := .Paginate .Pages }}
 <div class="dos-window">
   <div class="dos-window-header">{{ .Title }}</div>
   <div class="dos-window-body">
     {{ .Content }}
-    <table class="file-list">
-      <thead>
-        <tr><th class="col-name">Name</th><th class="col-date">Date</th></tr>
-      </thead>
-      <tbody>
-        {{- range .Pages }}
-        <tr class="file-entry">
-          <td><a href="{{ .Permalink }}">{{ .Title }}</a></td>
-          <td class="col-date">{{ with .Date }}{{ .Format "2006-01-02" }}{{ end }}</td>
-        </tr>
-        {{- end }}
-      </tbody>
-      <tfoot>
-        <tr><td colspan="2">{{ len .Pages }} file(s)</td></tr>
-      </tfoot>
-    </table>
+    {{ partial "file-list.html" (dict "pages" $pager.Pages "total" $pager.TotalNumberOfElements) }}
   </div>
 </div>
+{{ partial "pagination.html" . }}
 {{ end }}

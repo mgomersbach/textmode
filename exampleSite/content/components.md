@@ -53,16 +53,16 @@ The hero unit has a double border, cyan background, and the h1 blinks.
 
 ## Progress Bars
 
-<div class="progress"><div class="bar" style="width: 60%"></div></div>
-<div class="progress progress-success"><div class="bar" style="width: 40%"></div></div>
-<div class="progress progress-danger"><div class="bar" style="width: 80%"></div></div>
+{{< progress value="60" >}}
+
+{{< progress value="40" type="success" >}}
+
+{{< progress value="80" type="danger" >}}
 
 ## Breadcrumb
 
 <nav class="breadcrumb">
-  <a href="#">Home</a>
-  <a href="#">Section</a>
-  <span class="active">Current Page</span>
+  <span class="tb-only">&gt;&gt; </span><a href="#">Home</a><span class="tb-only"> &gt; </span><a href="#">Section</a><span class="tb-only"> &gt; </span><span class="active">Current Page</span>
 </nav>
 
 ## Table

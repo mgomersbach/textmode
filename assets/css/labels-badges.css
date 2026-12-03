@@ -1,0 +1,41 @@
+.label, .badge {
+  display: inline-block;
+  padding: 0 var(--dos-char-width);
+  background-color: var(--dos-gray-dark);
+  color: var(--dos-white);
+  font-size: var(--dos-font-size);
+  line-height: var(--dos-line-height);
+  white-space: nowrap;
+  vertical-align: baseline;
+}
+
+.label:empty, .badge:empty {
+  display: none;
+}
+
+a.label:hover, a.label:focus,
+a.badge:hover, a.badge:focus {
+  color: var(--dos-white);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.label-important, .badge-important {
+  background-color: var(--dos-red-dark);
+}
+
+.label-warning, .badge-warning {
+  background-color: var(--dos-orange);
+}
+
+.label-success, .badge-success {
+  background-color: var(--dos-green-dark);
+}
+
+.label-info, .badge-info {
+  background-color: var(--dos-black);
+}
+
+.label-inverse, .badge-inverse {
+  background-color: var(--dos-gray-dark);
+}

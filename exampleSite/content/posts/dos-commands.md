@@ -1,6 +1,8 @@
 ---
 title: "Essential DOS Commands"
 date: 2026-03-28
+description: "A quick reference to the DOS commands every user should know."
+tags: ["dos", "reference"]
 ---
 
 A quick reference for the commands every DOS user should know.
