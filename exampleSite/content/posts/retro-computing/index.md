@@ -1,6 +1,8 @@
 ---
 title: "The Golden Age of Retro Computing"
 date: 2026-04-02
+description: "A look back at the home computers that defined an era."
+tags: ["retro", "history"]
 ---
 
 The 1980s gave us some of the most iconic computing interfaces ever designed. From the Borland Turbo Pascal IDE to Norton Commander, these text-mode interfaces proved that you don't need a GUI to be productive.

@@ -1,0 +1,55 @@
+body {
+  margin: 0;
+  font-family: var(--dos-font);
+  font-size: var(--dos-font-size);
+  line-height: var(--dos-line-height);
+  background-color: var(--dos-bg);
+  color: var(--dos-text);
+}
+
+a {
+  text-decoration: none;
+  color: var(--dos-link);
+}
+
+a:hover,
+a:focus {
+  background: var(--dos-link-hover-bg);
+  color: var(--dos-link);
+}
+
+img {
+  filter: contrast(1000%);
+}
+
+.img-polaroid {
+  padding: var(--dos-pad-t) var(--dos-pad-r) var(--dos-pad-b) var(--dos-pad-l);
+  border: var(--dos-border-width) solid var(--dos-border-color);
+  background-color: var(--dos-heading);
+}
+
+.dos-figure {
+  margin: 0 0 var(--dos-line-height);
+}
+
+.dos-figure .dos-figure-body {
+  padding: 0;
+}
+
+.dos-figure .dos-figure-body img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: none;
+}
+
+.dos-figure figcaption {
+  padding: 0 var(--dos-line-width);
+  line-height: var(--dos-line-height);
+  color: var(--dos-text);
+}
+
+::selection {
+  background: var(--dos-text);
+  color: var(--dos-bg);
+}

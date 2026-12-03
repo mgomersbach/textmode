@@ -1,0 +1,86 @@
+table {
+  max-width: 100%;
+  background-color: transparent;
+}
+
+.content table,
+.table {
+  width: 100%;
+  margin-bottom: var(--dos-line-height);
+  border: 6px double var(--dos-border-color);
+  border-collapse: separate;
+  border-spacing: 0;
+  box-shadow: 10px 10px var(--dos-shadow-color);
+}
+
+.content table th, .content table td,
+.table th,
+.table td {
+  padding: 0 var(--dos-line-width);
+  border-bottom: var(--dos-border-width) solid var(--dos-border-color);
+  border-right: var(--dos-border-width) solid var(--dos-border-color);
+  line-height: var(--dos-line-height);
+  text-align: left;
+  vertical-align: top;
+}
+
+.content table th:last-child, .content table td:last-child,
+.table th:last-child,
+.table td:last-child {
+  border-right: 0;
+}
+
+.content table tbody tr:last-child td,
+.table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.content table thead:first-child tr:first-child th,
+.table thead:first-child tr:first-child th {
+  border-top: 0;
+}
+
+.content table th,
+.table th {
+  border-bottom: var(--dos-border-width) solid var(--dos-border-color);
+  background: var(--dos-window-header-bg);
+  color: var(--dos-window-header-text);
+  font-weight: normal;
+}
+
+.content table tbody > tr:nth-child(even) > td,
+.table tbody > tr:nth-child(even) > td {
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.content table tbody > tr:hover > td,
+.table tbody > tr:hover > td {
+  background: var(--dos-window-header-bg);
+  color: var(--dos-window-header-text);
+}
+
+.content table tbody > tr:hover > td a,
+.table tbody > tr:hover > td a {
+  color: var(--dos-window-header-text);
+}
+
+.table-condensed th, .table-condensed td {
+  padding: 0 4px;
+}
+
+.table tbody tr.success > td {
+  background-color: var(--dos-black);
+  color: var(--dos-green-dark);
+}
+
+.table tbody tr.error > td {
+  background-color: var(--dos-red-dark);
+}
+
+.table tbody tr.warning > td {
+  background-color: var(--dos-cyan-dark);
+}
+
+.table tbody tr.info > td {
+  background-color: var(--dos-blue-dark);
+}

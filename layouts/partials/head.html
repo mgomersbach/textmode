@@ -1,7 +1,8 @@
 <meta charset="utf-8">
+{{- $description := partial "description.html" . }}
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} | {{ .Site.Title }}{{ end }}</title>
-<meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ with .Summary }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}{{ end }}">
+<meta name="description" content="{{ $description }}">
 {{ with .Site.Params.author }}<meta name="author" content="{{ . }}">{{ end }}
 
 {{/* RSS / Atom feed */}}
@@ -11,7 +12,7 @@
 
 {{/* Open Graph */}}
 <meta property="og:title" content="{{ .Title }}">
-<meta property="og:description" content="{{ with .Description }}{{ . }}{{ else }}{{ with .Summary }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}{{ end }}">
+<meta property="og:description" content="{{ $description }}">
 <meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
 <meta property="og:url" content="{{ .Permalink }}">
 {{ with .Site.Title }}<meta property="og:site_name" content="{{ . }}">{{ end }}
@@ -21,7 +22,7 @@
 {{/* Twitter Card */}}
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="{{ .Title }}">
-<meta name="twitter:description" content="{{ with .Description }}{{ . }}{{ else }}{{ with .Summary }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}{{ end }}">
+<meta name="twitter:description" content="{{ $description }}">
 
 {{/* Canonical URL */}}
 <link rel="canonical" href="{{ .Permalink }}">
@@ -30,5 +31,21 @@
 <meta name="generator" content="Hugo">
 <meta name="theme" content="TextMode by Mark Gomersbach">
 
-{{ $style := resources.Get "scss/main.scss" | toCSS | minify | fingerprint }}
+{{/* Plain CSS partials, concatenated in cascade order. No Sass needed. */}}
+{{ $parts := slice
+  "variables" "fonts" "reset" "base" "typography" "code" "grid" "close"
+  "tables" "forms" "buttons" "button-groups" "navbar" "navs" "dropdowns"
+  "accordion" "alerts" "wells" "hero" "window" "labels-badges" "pagination"
+  "pager" "breadcrumbs" "progress" "modals" "tooltip" "media" "thumbnails"
+  "scrollbar" "boot-animation" "schemes" "utilities" "responsive"
+}}
+{{ $css := slice }}
+{{ range $parts }}{{ $css = $css | append (resources.Get (printf "css/%s.css" .)) }}{{ end }}
+{{ with resources.Get "css/custom.css" }}{{ $css = $css | append . }}{{ end }}
+{{ $style := $css | resources.Concat "css/textmode.css" | minify | fingerprint }}
 <link rel="stylesheet" href="{{ $style.RelPermalink }}" integrity="{{ $style.Data.Integrity }}">
+
+{{- if not .Site.Params.disableJS }}
+{{/* Apply the visitor's saved colour scheme before first paint to avoid a flash. */}}
+<script>try{var s=localStorage.getItem('textmode-scheme'),h=document.documentElement;if(s!==null){h.className=h.className.replace(/(^|\s)scheme-\S+/g,'');if(s)h.classList.add('scheme-'+s)}}catch(e){}</script>
+{{- end }}

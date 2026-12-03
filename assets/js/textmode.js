@@ -10,6 +10,11 @@
  *   3. DOS block cursor following the mouse
  *   4. Typewriter effect on elements with [data-typewriter]
  *   5. Code copy buttons (block + line)
+ *   6. Colour scheme picker (saved to localStorage)
+ *   7. DOS-style scrollbars
+ *
+ * Boot animation and typewriter are skipped when the visitor has
+ * prefers-reduced-motion set.
  *
  * Configuration via window.dosTui object:
  *   dosTui.fastLoad    = true   // skip boot animation
@@ -26,9 +31,11 @@
   var config = window.dosTui || {};
   var CHAR_W = 12.4;
   var CHAR_H = 20;
+  var reduceMotion = !!(window.matchMedia &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
   function bootAnimation() {
-    if (config.fastLoad) {
+    if (config.fastLoad || reduceMotion) {
       document.body.style.visibility = 'visible';
       return;
     }
@@ -114,6 +121,7 @@
   function initDismissible() {
     var closeBtns = document.querySelectorAll('.alert .close, .close[data-dismiss]');
     for (var i = 0; i < closeBtns.length; i++) {
+      closeBtns[i].style.display = '';
       closeBtns[i].addEventListener('click', function (e) {
         e.preventDefault();
         var target = this.closest('.alert') || this.parentElement;
@@ -148,6 +156,7 @@
   }
 
   function initTypewriter() {
+    if (reduceMotion) return;
     var elements = document.querySelectorAll('[data-typewriter]');
     for (var i = 0; i < elements.length; i++) {
       typewrite(elements[i]);
@@ -274,7 +283,8 @@
   }
 
   function initSchemePicker() {
-    var saved = localStorage.getItem('textmode-scheme');
+    var saved = null;
+    try { saved = localStorage.getItem('textmode-scheme'); } catch (e) { /* storage blocked */ }
     if (saved !== null) {
       applyScheme(saved);
     }
@@ -290,7 +300,7 @@
         e.preventDefault();
         var scheme = this.getAttribute('data-scheme');
         applyScheme(scheme);
-        localStorage.setItem('textmode-scheme', scheme);
+        try { localStorage.setItem('textmode-scheme', scheme); } catch (err) { /* storage blocked */ }
 
         var details = this.closest('details');
         if (details) details.removeAttribute('open');
@@ -299,25 +309,16 @@
   }
 
   function applyScheme(scheme) {
-    var classes = document.body.className.split(' ');
-    var filtered = [];
-    for (var i = 0; i < classes.length; i++) {
-      if (classes[i].indexOf('scheme-') !== 0) {
-        filtered.push(classes[i]);
+    // Schemes live on <html> so they apply before <body> is parsed.
+    var targets = [document.documentElement, document.body];
+    for (var t = 0; t < targets.length; t++) {
+      var list = targets[t].classList;
+      for (var i = list.length - 1; i >= 0; i--) {
+        if (list[i].indexOf('scheme-') === 0) list.remove(list[i]);
       }
     }
-    if (scheme) {
-      filtered.push('scheme-' + scheme);
-    }
-    document.body.className = filtered.join(' ').trim();
+    if (scheme) document.documentElement.classList.add('scheme-' + scheme);
   }
-
-  try {
-    var earlyScheme = localStorage.getItem('textmode-scheme');
-    if (earlyScheme !== null) {
-      applyScheme(earlyScheme);
-    }
-  } catch (e) { /* skip da localStorage */ }
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', init);

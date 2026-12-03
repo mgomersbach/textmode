@@ -1,0 +1,17 @@
+{{- /* DOS directory-style listing. Context: dict "pages" <pages> "total" <int>. */ -}}
+<table class="file-list">
+  <thead>
+    <tr><th class="col-name">Name</th><th class="col-date">Date</th></tr>
+  </thead>
+  <tbody>
+    {{- range .pages }}
+    <tr class="file-entry">
+      <td><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></td>
+      <td class="col-date">{{ with .Date }}{{ if not .IsZero }}<time datetime="{{ .Format "2006-01-02" }}">{{ .Format "2006-01-02" }}</time>{{ end }}{{ end }}</td>
+    </tr>
+    {{- end }}
+  </tbody>
+  <tfoot>
+    <tr><td colspan="2">{{ .total }} file(s)</td></tr>
+  </tfoot>
+</table>

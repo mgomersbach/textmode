@@ -1,0 +1,33 @@
+@keyframes blink {
+  0%, 49% {
+    visibility: visible;
+  }
+  50%, 100% {
+    visibility: hidden;
+  }
+}
+
+.hero, .hero-unit {
+  margin-bottom: var(--dos-line-height);
+  padding: calc(var(--dos-line-height) - 4px) calc(var(--dos-char-width) * 2 - 4px);
+  border: 4px double var(--dos-border-color);
+  border-radius: 0;
+  background-color: var(--dos-hero-bg);
+  color: var(--dos-heading);
+  font-size: var(--dos-font-size);
+  line-height: var(--dos-line-height);
+  box-shadow: 0 0 0 4px var(--dos-hero-bg);
+}
+
+.hero h1, .hero-unit h1 {
+  margin-bottom: var(--dos-line-height);
+  color: var(--dos-heading);
+  font-size: var(--dos-font-size);
+  line-height: 1;
+  text-align: center;
+  animation: blink 1s step-end infinite;
+}
+
+.hero li, .hero-unit li {
+  line-height: var(--dos-line-height);
+}

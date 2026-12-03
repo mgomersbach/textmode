@@ -1,0 +1,20 @@
+.breadcrumb {
+  margin: 0 0 var(--dos-line-height);
+  padding: 0 calc(var(--dos-line-width) * 2);
+  border: var(--dos-border-single);
+  border-radius: 0;
+  background-color: var(--dos-black);
+}
+
+.breadcrumb::before {
+  content: ">> ";
+}
+
+.breadcrumb > :not(.tb-only) ~ :not(.tb-only)::before {
+  content: " > ";
+  color: var(--dos-gray);
+}
+
+.breadcrumb > .active {
+  color: var(--dos-gray);
+}

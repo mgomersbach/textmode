@@ -1,0 +1,39 @@
+*::-webkit-scrollbar {
+  width: var(--dos-char-width);
+  background: var(--dos-black);
+}
+
+*::-webkit-scrollbar-thumb {
+  background: var(--dos-gray);
+}
+
+*::-webkit-scrollbar-track {
+  background: url("../img/shade-50-grayLight.svg") repeat;
+}
+
+*::-webkit-scrollbar-button:vertical:decrement {
+  height: var(--dos-line-height);
+  background: url("../img/arrow-up-black.svg") no-repeat center;
+  background-color: var(--dos-gray);
+}
+
+*::-webkit-scrollbar-button:vertical:increment {
+  height: var(--dos-line-height);
+  background: url("../img/arrow-down-black.svg") no-repeat center;
+  background-color: var(--dos-gray);
+}
+
+*::-webkit-scrollbar-button:horizontal:decrement {
+  width: var(--dos-char-width);
+  background: var(--dos-gray);
+}
+
+*::-webkit-scrollbar-button:horizontal:increment {
+  width: var(--dos-char-width);
+  background: var(--dos-gray);
+}
+
+* {
+  scrollbar-width: auto;
+  scrollbar-color: var(--dos-gray) var(--dos-gray-dark);
+}

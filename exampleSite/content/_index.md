@@ -66,5 +66,5 @@ When JavaScript is available, you get progressive enhancements: a boot animation
 
 The theme is fully responsive and has been tested in text-mode browsers like links, lynx, and w3m. The navigation renders horizontally, file listings use aligned table columns, and all content is accessible without CSS or JavaScript. Seven color schemes are included out of the box, and visitors can switch between them using the theme picker in the navbar.
 
-TextMode requires Hugo Extended v0.114.0 or later and has zero external build dependencies. No npm, no Node.js, no PostCSS. The SCSS is compiled by Hugo's built-in Sass compiler, and syntax highlighting uses Hugo's built-in Chroma with a configurable theme. Images in posts can use the figure shortcode which renders them inside DOS window frames with automatic resizing via Hugo's image processing pipeline.
+TextMode requires Hugo v0.158.0 or later and has zero external build dependencies. No Sass, no npm, no Node.js, no PostCSS. The stylesheets are plain CSS bundled by Hugo Pipes, and syntax highlighting uses Hugo's built-in Chroma with a configurable theme. Images in posts can use the figure shortcode which renders them inside DOS window frames with automatic resizing via Hugo's image processing pipeline.
 {{< /dos-window >}}

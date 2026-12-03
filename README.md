@@ -1,8 +1,8 @@
 # TextMode
 
-A retro DOS text-mode inspired theme for [Hugo](https://gohugo.io/). Pure SCSS with progressive JavaScript enhancements. No npm, no Bootstrap, no external dependencies.
+A retro DOS text-mode inspired theme for [Hugo](https://gohugo.io/). Plain CSS with progressive JavaScript enhancements. No npm, no Bootstrap, no external dependencies.
 
-Madeto work properly via curl and links too!
+Made to work properly via curl and text browsers like links too!
 
 ![TextMode Theme Screenshot](images/screenshot.png)
 
@@ -18,7 +18,7 @@ Madeto work properly via curl and links too!
 - **Code copy buttons** - Click `[ COPY ]` to copy a whole block, or click any line to copy just that line.
 - **DOS window frames** - Double-border and single-border frames with drop shadows on all components.
 - **CSS-only interactions** - Dropdowns (`<details>`), mobile nav (checkbox hack), modals (`:target`), accordions, blink animation.
-- **No build tools required** - SCSS compiled by Hugo's built-in Sass compiler. No npm, no Node.js.
+- **No build tools required** - Plain CSS, bundled and fingerprinted by Hugo. No Sass, no npm, no Node.js.
 
 ## Installation
 
@@ -67,7 +67,7 @@ Create a minimal `hugo.toml`:
 
 ```toml
 baseURL = "https://your-site.com/"
-languageCode = "en"
+locale = "en"
 title = "My Site"
 theme = "textmode"
 
@@ -86,11 +86,11 @@ theme = "textmode"
 [menus]
   [[menus.main]]
     name = "Home"
-    url = "/"
+    pageRef = "/"
     weight = 1
   [[menus.main]]
     name = "Posts"
-    url = "/posts/"
+    pageRef = "/posts"
     weight = 2
 ```
 
@@ -172,6 +172,20 @@ Uses Hugo's built-in Chroma. Set any [Chroma style](https://xyproto.github.io/sp
 
 Code blocks use Fira Code Nerd Font by default, falling back to the DOS pixel font.
 
+### Custom CSS
+
+Put overrides in `assets/css/custom.css` in your site. The theme loads it after its own styles when it exists. Most of the look is driven by CSS custom properties, so you can usually just redefine them:
+
+```css
+:root {
+  --dos-bg: #000;
+  --dos-font-size: 16px;
+  --dos-line-height: 18px;
+}
+```
+
+See [`assets/css/variables.css`](assets/css/variables.css) for the full list.
+
 ## Shortcodes
 
 ### Figure
@@ -196,6 +210,16 @@ Parameters:
 | `attrlink` | Attribution link URL |
 
 For page bundle images, Hugo automatically resizes to 800px wide.
+
+### Progress
+
+Renders a progress bar. Text browsers get a `[######----] 60%` gauge instead.
+
+```markdown
+{{</* progress value="60" type="success" */>}}
+```
+
+`type` is optional: `success`, `danger`, `info` or `warning`.
 
 ## Components
 
@@ -222,10 +246,19 @@ The theme is designed to work well in text-mode browsers like `links`, `lynx`, a
 - JS-only elements are hidden via `style="display:none"`
 - `<details>/<summary>` content shows expanded
 - All content is accessible without CSS or JS
+- Decorations the CSS draws (`>>> h3 <<<`, breadcrumb `>`, tag separators, progress gauges) are spelled out in text browsers
+
+Use the `tb-only` class for your own text-browser-only text. The stylesheet hides it, but browsers without CSS show it:
+
+```html
+<nav class="breadcrumb">
+  <span class="tb-only">&gt;&gt; </span><a href="/">Home</a><span class="tb-only"> &gt; </span><span class="active">Here</span>
+</nav>
+```
 
 ## Requirements
 
-- Hugo Extended v0.114.0 or later
+- Hugo v0.158.0 or later (the standard edition; extended is not needed)
 - No Node.js, npm, or external build tools required
 
 ## License

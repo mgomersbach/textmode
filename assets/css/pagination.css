@@ -1,0 +1,57 @@
+.pagination {
+  margin: var(--dos-line-height) 0;
+}
+
+.pagination ul {
+  display: inline-flex;
+  margin: 0;
+  padding: 0;
+  border: var(--dos-border-single);
+  list-style: none;
+}
+
+.pagination li {
+  margin: 0;
+  padding: 0;
+}
+
+.pagination a, .pagination span {
+  display: block;
+  padding: 0 var(--dos-line-width);
+  border-right: var(--dos-border-single);
+  background-color: var(--dos-green-dark);
+  line-height: var(--dos-line-height);
+  text-decoration: none;
+}
+
+.pagination li:last-child a,
+.pagination li:last-child span {
+  border-right: 0;
+}
+
+.pagination a:hover, .pagination a:focus,
+.pagination .active a, .pagination .active span {
+  background-color: var(--dos-white);
+  color: var(--dos-black);
+}
+
+.pagination .active a, .pagination .active span {
+  cursor: default;
+}
+
+.pagination .disabled span,
+.pagination .disabled a,
+.pagination .disabled a:hover,
+.pagination .disabled a:focus {
+  background-color: transparent;
+  color: var(--dos-gray);
+  cursor: default;
+}
+
+.pagination-centered {
+  text-align: center;
+}
+
+.pagination-right {
+  text-align: right;
+}

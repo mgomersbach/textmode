@@ -1,0 +1,64 @@
+.alert {
+  position: relative;
+  margin-bottom: var(--dos-line-height);
+  padding: var(--dos-pad-t) var(--dos-pad-r) var(--dos-pad-b) var(--dos-pad-l);
+  border: var(--dos-border-width) solid var(--dos-border-color);
+  border-radius: 0;
+  background-color: var(--dos-alert-bg);
+  color: var(--dos-alert-text);
+  box-shadow: 10px 10px var(--dos-shadow-color);
+}
+
+.alert h4 {
+  margin: 0;
+  color: var(--dos-alert-text);
+}
+
+.alert .close {
+  color: var(--dos-alert-text);
+}
+
+.alert-success {
+  border-color: var(--dos-green-dark);
+  background-color: var(--dos-black);
+  color: var(--dos-green-dark);
+}
+
+.alert-success h4 {
+  color: var(--dos-green-dark);
+}
+
+.alert-danger,
+.alert-error {
+  border-color: var(--dos-red);
+  background-color: var(--dos-red-dark);
+  color: var(--dos-white);
+}
+
+.alert-danger h4,
+.alert-error h4 {
+  color: var(--dos-white);
+}
+
+.alert-info {
+  border-color: var(--dos-border-color);
+  background-color: var(--dos-bg);
+  color: var(--dos-text);
+}
+
+.alert-info h4 {
+  color: var(--dos-text);
+}
+
+.alert-block {
+  padding-top: 14px;
+  padding-bottom: 14px;
+}
+
+.alert-block > p, .alert-block > ul {
+  margin-bottom: 0;
+}
+
+.alert-block p + p {
+  margin-top: 5px;
+}

@@ -2,10 +2,26 @@
 <article>
   <header class="page-header">
     <h1>{{ .Title }}</h1>
-    {{ with .Date }}<time datetime="{{ .Format "2006-01-02" }}">{{ .Format "January 2, 2006" }}</time>{{ end }}
+    {{- if and .Date (not .Date.IsZero) }}
+    <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
+    {{- end }}
+    {{- with .GetTerms "tags" }}
+    <p class="page-tags"><span class="tb-only">Tags: </span>
+      {{- range $i, $t := . }}{{ if $i }}<span class="tb-only">, </span>{{ end }}<a class="label" href="{{ $t.RelPermalink }}">{{ $t.LinkTitle }}</a>{{ end }}
+    </p>
+    {{- end }}
   </header>
   <div class="content">
     {{ .Content }}
   </div>
 </article>
+{{- if and .IsPage .Section }}
+{{- $prev := .PrevInSection }}{{ $next := .NextInSection }}
+{{- if or $prev $next }}
+<nav class="pager" aria-label="More posts">
+  {{- with $prev }}<a class="pager-prev" href="{{ .RelPermalink }}" rel="prev">&lt;&lt; {{ .LinkTitle }}</a>{{ end }}
+  {{- with $next }}<a class="pager-next" href="{{ .RelPermalink }}" rel="next">{{ .LinkTitle }} &gt;&gt;</a>{{ end }}
+</nav>
+{{- end }}
+{{- end }}
 {{ end }}

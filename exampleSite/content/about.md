@@ -15,4 +15,4 @@ This is a Hugo theme inspired by the classic DOS/Borland text user interfaces of
 - Responsive layout with CSS Grid
 - Custom DOS-style scrollbars
 
-Built with *Hugo Pipes* and /SCSS/, no npm or external build tools required.
+Built with *Hugo Pipes* and plain /CSS/, no Sass, npm or external build tools required.

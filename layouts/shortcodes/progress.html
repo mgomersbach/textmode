@@ -1,0 +1,8 @@
+{{- /* Progress bar. Text browsers get a [#####-----] 50% gauge instead. */ -}}
+{{- $value := .Get "value" | default 0 | int -}}
+{{- $value = math.Max 0 (math.Min 100 $value) | int -}}
+{{- $filled := div $value 10 -}}
+<div class="progress{{ with .Get "type" }} progress-{{ . }}{{ end }}{{ if .Get "striped" }} progress-striped{{ end }}" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ $value }}">
+  <div class="bar" style="width: {{ $value }}%"></div>
+  <span class="tb-only">[{{ strings.Repeat $filled "#" }}{{ strings.Repeat (sub 10 $filled) "-" }}] {{ $value }}%</span>
+</div>

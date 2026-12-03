@@ -1,0 +1,151 @@
+.scheme-picker {
+  position: relative;
+}
+
+.scheme-picker-toggle {
+  cursor: pointer;
+  padding: 0 var(--dos-line-width);
+  color: var(--dos-navbar-text);
+}
+
+.scheme-picker-toggle:hover {
+  background: var(--dos-navbar-text);
+  color: var(--dos-navbar-bg);
+}
+
+.scheme-menu {
+  right: 0;
+  left: auto;
+}
+
+.scheme-borland {
+  --dos-bg:            #0000aa;
+  --dos-text:          #ffff55;
+  --dos-heading:       #fff;
+  --dos-link:          #55ffff;
+  --dos-link-hover-bg: #555;
+  --dos-navbar-bg:     #00aaaa;
+  --dos-navbar-text:   #000;
+  --dos-navbar-brand:  #fff;
+  --dos-window-bg:     #0000aa;
+  --dos-window-header-bg: #00aaaa;
+  --dos-window-header-text: #000;
+  --dos-border-color:  #00aaaa;
+  --dos-hero-bg:       #0000aa;
+  --dos-well-bg:       #000;
+  --dos-alert-bg:      #00aaaa;
+  --dos-alert-text:    #000;
+  --dos-btn-bg:        #00aaaa;
+  --dos-btn-text:      #000;
+  --dos-shadow-color:  #000;
+}
+
+.scheme-norton {
+  --dos-bg:            #0000aa;
+  --dos-text:          #fff;
+  --dos-heading:       #55ffff;
+  --dos-link:          #ffff55;
+  --dos-link-hover-bg: #00aaaa;
+  --dos-navbar-bg:     #00aaaa;
+  --dos-navbar-text:   #000;
+  --dos-navbar-brand:  #fff;
+  --dos-window-bg:     #0000aa;
+  --dos-window-header-bg: #00aaaa;
+  --dos-window-header-text: #000;
+  --dos-border-color:  #00aaaa;
+  --dos-hero-bg:       #00aaaa;
+  --dos-well-bg:       #0000aa;
+  --dos-alert-bg:      #00aaaa;
+  --dos-alert-text:    #000;
+  --dos-btn-bg:        #bbb;
+  --dos-btn-text:      #000;
+  --dos-shadow-color:  #000;
+}
+
+.scheme-win1 {
+  --dos-bg:            #fff;
+  --dos-text:          #000;
+  --dos-heading:       #000;
+  --dos-link:          #0000aa;
+  --dos-link-hover-bg: #bbb;
+  --dos-navbar-bg:     #bbb;
+  --dos-navbar-text:   #000;
+  --dos-navbar-brand:  #0000aa;
+  --dos-window-bg:     #fff;
+  --dos-window-header-bg: #0000aa;
+  --dos-window-header-text: #fff;
+  --dos-border-color:  #000;
+  --dos-hero-bg:       #bbb;
+  --dos-well-bg:       #bbb;
+  --dos-alert-bg:      #bbb;
+  --dos-alert-text:    #000;
+  --dos-btn-bg:        #bbb;
+  --dos-btn-text:      #000;
+  --dos-shadow-color:  #555;
+}
+
+.scheme-amber {
+  --dos-bg:            #000;
+  --dos-text:          #ffbf00;
+  --dos-heading:       #ffbf00;
+  --dos-link:          #ffbf00;
+  --dos-link-hover-bg: #332600;
+  --dos-navbar-bg:     #ffbf00;
+  --dos-navbar-text:   #000;
+  --dos-navbar-brand:  #000;
+  --dos-window-bg:     #000;
+  --dos-window-header-bg: #ffbf00;
+  --dos-window-header-text: #000;
+  --dos-border-color:  #ffbf00;
+  --dos-hero-bg:       #1a0f00;
+  --dos-well-bg:       #0d0800;
+  --dos-alert-bg:      #1a0f00;
+  --dos-alert-text:    #ffbf00;
+  --dos-btn-bg:        #ffbf00;
+  --dos-btn-text:      #000;
+  --dos-shadow-color:  #664c00;
+}
+
+.scheme-green {
+  --dos-bg:            #000;
+  --dos-text:          #33ff66;
+  --dos-heading:       #33ff66;
+  --dos-link:          #33ff66;
+  --dos-link-hover-bg: #0a3314;
+  --dos-navbar-bg:     #33ff66;
+  --dos-navbar-text:   #000;
+  --dos-navbar-brand:  #000;
+  --dos-window-bg:     #000;
+  --dos-window-header-bg: #33ff66;
+  --dos-window-header-text: #000;
+  --dos-border-color:  #33ff66;
+  --dos-hero-bg:       #001a0a;
+  --dos-well-bg:       #000d05;
+  --dos-alert-bg:      #001a0a;
+  --dos-alert-text:    #33ff66;
+  --dos-btn-bg:        #33ff66;
+  --dos-btn-text:      #000;
+  --dos-shadow-color:  #196633;
+}
+
+.scheme-ibm {
+  --dos-bg:            #000;
+  --dos-text:          #aaa;
+  --dos-heading:       #fff;
+  --dos-link:          #5555ff;
+  --dos-link-hover-bg: #333;
+  --dos-navbar-bg:     #aaa;
+  --dos-navbar-text:   #000;
+  --dos-navbar-brand:  #000;
+  --dos-window-bg:     #000;
+  --dos-window-header-bg: #aaa;
+  --dos-window-header-text: #000;
+  --dos-border-color:  #aaa;
+  --dos-hero-bg:       #111;
+  --dos-well-bg:       #111;
+  --dos-alert-bg:      #333;
+  --dos-alert-text:    #fff;
+  --dos-btn-bg:        #aaa;
+  --dos-btn-text:      #000;
+  --dos-shadow-color:  #555;
+}

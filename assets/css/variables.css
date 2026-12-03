@@ -1,0 +1,72 @@
+:root {
+  --dos-black:       #000;
+  --dos-gray-dark:   #555;
+  --dos-gray:        #bbb;
+  --dos-white:       #fff;
+
+  --dos-blue:        #5555ff;
+  --dos-blue-dark:   #000084;
+  --dos-cyan:        #55ffff;
+  --dos-cyan-dark:   #00aaaa;
+  --dos-green:       #55ff55;
+  --dos-green-dark:  #00aa00;
+  --dos-magenta:     #ff55ff;
+  --dos-magenta-dark:#aa00aa;
+  --dos-red:         #ff5555;
+  --dos-red-dark:    #aa0000;
+  --dos-yellow:      #fefe54;
+  --dos-brown:       #aa5500;
+  --dos-orange:      #a85400;
+  --dos-pink:        #fe54fe;
+  --dos-purple:      #fe5454;
+
+  --dos-bg:                   var(--dos-blue-dark);
+  --dos-text:                 var(--dos-gray);
+  --dos-link:                 var(--dos-yellow);
+  --dos-link-hover-bg:        var(--dos-brown);
+  --dos-heading:              var(--dos-white);
+  --dos-navbar-bg:            var(--dos-gray);
+  --dos-navbar-text:          #000;
+  --dos-navbar-brand:         var(--dos-blue-dark);
+  --dos-window-bg:            var(--dos-blue-dark);
+  --dos-window-header-bg:     var(--dos-white);
+  --dos-window-header-text:   var(--dos-blue-dark);
+  --dos-border-color:         var(--dos-white);
+  --dos-hero-bg:              var(--dos-cyan-dark);
+  --dos-well-bg:              #000;
+  --dos-alert-bg:             var(--dos-cyan-dark);
+  --dos-alert-text:           #000;
+  --dos-btn-bg:               var(--dos-gray);
+  --dos-btn-text:             #000;
+  --dos-shadow-color:         #000;
+
+  /* Typography and layout metrics. Derived values follow the base ones. */
+  --dos-font:         DOS, Monaco, Menlo, Consolas, "Courier New", monospace;
+  --dos-code-font:    "FiraCode Nerd Font", "Fira Code", "JetBrains Mono", var(--dos-font);
+  --dos-font-size:    18px;
+  --dos-line-height:  20px;
+  --dos-char-width:   12.4px;
+  --dos-border-width: 2px;
+  --dos-half-line:    calc(var(--dos-line-height) / 2);
+  --dos-line-width:   calc(var(--dos-line-height) / 2);
+
+  /* Box padding that keeps text on the character grid inside a border. */
+  --dos-pad-l:        calc((var(--dos-line-width) - var(--dos-border-width)) / 2);
+  --dos-pad-r:        var(--dos-pad-l);
+  --dos-pad-t:        calc((var(--dos-line-height) - var(--dos-border-width)) / 2);
+  --dos-pad-b:        var(--dos-pad-t);
+  --dos-pad-l-nb:     6px;
+  --dos-pad-r-nb:     5px;
+
+  --dos-border-single: var(--dos-border-width) solid var(--dos-white);
+  --dos-border-double: 6px double var(--dos-white);
+  --dos-shadow:        10px 10px var(--dos-black);
+
+  --dos-grid-gutter:     16px;
+  --dos-container-width: 944px;
+
+  --dos-z-dropdown:       1000;
+  --dos-z-navbar:         1030;
+  --dos-z-modal-backdrop: 1040;
+  --dos-z-modal:          1050;
+}

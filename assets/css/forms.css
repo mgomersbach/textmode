@@ -1,0 +1,212 @@
+form {
+  margin: 0 0 var(--dos-line-height);
+}
+
+fieldset {
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
+
+legend {
+  display: block;
+  width: 100%;
+  padding: 0;
+  margin-bottom: var(--dos-line-height);
+  font-size: var(--dos-font-size);
+  line-height: calc(var(--dos-line-height) * 2);
+  color: var(--dos-white);
+  border: 0;
+}
+
+legend::before {
+  content: "## ";
+}
+
+legend::after {
+  content: " ##";
+}
+
+legend small {
+  font-size: var(--dos-line-height);
+  color: var(--dos-gray);
+}
+
+label {
+  display: block;
+  margin-bottom: 5px;
+}
+
+select,
+textarea,
+input[type="text"],
+input[type="password"],
+input[type="datetime"],
+input[type="datetime-local"],
+input[type="date"],
+input[type="month"],
+input[type="time"],
+input[type="week"],
+input[type="number"],
+input[type="email"],
+input[type="url"],
+input[type="search"],
+input[type="tel"],
+input[type="color"] {
+  display: inline-block;
+  height: var(--dos-line-height);
+  padding: 0;
+  margin: calc(var(--dos-line-height) / 2) calc(var(--dos-line-width) / 2);
+  font-size: var(--dos-font-size);
+  border: var(--dos-border-width) solid var(--dos-black);
+  line-height: var(--dos-line-height);
+  color: var(--dos-black);
+  background: var(--dos-gray);
+  vertical-align: middle;
+  border-radius: 0;
+}
+
+select:focus,
+textarea:focus,
+input[type="text"]:focus,
+input[type="password"]:focus,
+input[type="datetime"]:focus,
+input[type="datetime-local"]:focus,
+input[type="date"]:focus,
+input[type="month"]:focus,
+input[type="time"]:focus,
+input[type="week"]:focus,
+input[type="number"]:focus,
+input[type="email"]:focus,
+input[type="url"]:focus,
+input[type="search"]:focus,
+input[type="tel"]:focus,
+input[type="color"]:focus {
+  outline: 0;
+  background-color: var(--dos-yellow);
+  color: var(--dos-black);
+}
+
+input, textarea {
+  width: 206px;
+}
+
+textarea {
+  height: auto;
+}
+
+select {
+  width: 220px;
+  border: 1px solid #ccc;
+  background-color: var(--dos-white);
+}
+
+input[disabled],
+select[disabled],
+textarea[disabled],
+input[readonly],
+select[readonly],
+textarea[readonly] {
+  cursor: not-allowed;
+  background-color: var(--dos-gray);
+}
+
+.dos-checkbox,
+.dos-radio {
+  display: inline-block;
+  cursor: pointer;
+}
+
+.dos-checkbox input,
+.dos-radio input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.dos-checkbox span::after,
+.dos-radio span::after {
+  font-family: var(--dos-font);
+}
+
+.dos-checkbox input:checked ~ span::after {
+  content: '[\2713]';
+  color: var(--dos-cyan);
+}
+
+.dos-checkbox input:not(:checked) ~ span::after {
+  content: '[ ]';
+  color: var(--dos-gray);
+}
+
+.dos-radio input:checked ~ span::after {
+  content: '(\2022)';
+  color: var(--dos-cyan);
+}
+
+.dos-radio input:not(:checked) ~ span::after {
+  content: '( )';
+  color: var(--dos-gray);
+}
+
+.input-mini {
+  width: 60px;
+}
+
+.input-small {
+  width: 90px;
+}
+
+.input-medium {
+  width: 150px;
+}
+
+.input-large {
+  width: 210px;
+}
+
+.input-xlarge {
+  width: 270px;
+}
+
+.input-xxlarge {
+  width: 530px;
+}
+
+.form-inline input, .form-inline textarea, .form-inline select {
+  display: inline-block;
+  margin-bottom: 0;
+  vertical-align: middle;
+}
+
+.form-inline label {
+  display: inline-block;
+}
+
+.form-horizontal .control-group {
+  margin-bottom: var(--dos-line-height);
+}
+
+.form-horizontal .control-group::after {
+  content: "";
+  display: table;
+  clear: both;
+}
+
+.form-horizontal .control-label {
+  float: left;
+  width: 162px;
+  padding-top: 5px;
+  text-align: right;
+}
+
+.form-horizontal .controls {
+  margin-left: 182px;
+}
+
+.help-block {
+  display: block;
+  margin-bottom: calc(var(--dos-line-height) / 2);
+  color: #e1e1e1;
+}

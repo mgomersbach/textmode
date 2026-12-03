@@ -1,0 +1,244 @@
+p {
+  margin: 0 0 var(--dos-line-height);
+}
+
+.lead {
+  margin: var(--dos-pad-t) var(--dos-pad-r) var(--dos-pad-b) var(--dos-pad-l);
+  padding: var(--dos-pad-b) calc(var(--dos-pad-r) + var(--dos-line-width)) var(--dos-pad-t) calc(var(--dos-pad-l) + var(--dos-line-width));
+  font-size: var(--dos-font-size);
+  color: var(--dos-white);
+  border: var(--dos-border-width) solid var(--dos-gray);
+}
+
+small {
+  font-size: 100%;
+}
+
+strong {
+  color: var(--dos-white);
+  font-weight: normal;
+}
+
+em {
+  color: var(--dos-white);
+  font-weight: normal;
+}
+
+cite {
+  font-style: normal;
+}
+
+i, cite, em, var, address, dfn {
+  font-style: normal;
+}
+
+i::before, cite::before, em::before, var::before, address::before, dfn::before,
+i::after, cite::after, em::after, var::after, address::after, dfn::after {
+  content: '/';
+}
+
+.text-warning {
+  color: var(--dos-white);
+}
+
+.text-error {
+  color: var(--dos-white);
+}
+
+.text-info {
+  color: var(--dos-black);
+}
+
+.text-success {
+  color: var(--dos-green-dark);
+}
+
+.text-left {
+  text-align: left;
+}
+
+.text-right {
+  text-align: right;
+}
+
+.text-center {
+  text-align: center;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  margin: 0;
+  font-family: inherit;
+  font-weight: inherit;
+  line-height: var(--dos-line-height);
+  color: var(--dos-heading);
+}
+
+h1 small, h2 small, h3 small, h4 small, h5 small, h6 small {
+  font-weight: normal;
+  line-height: 1;
+  color: var(--dos-gray);
+}
+
+h1 {
+  font-size: var(--dos-font-size);
+  text-transform: uppercase;
+}
+
+h2 {
+  font-size: var(--dos-font-size);
+  text-align: center;
+  white-space: nowrap;
+}
+
+h3 {
+  font-size: var(--dos-font-size);
+}
+
+h3::before {
+  content: ">>> ";
+}
+
+h3::after {
+  content: " <<<";
+}
+
+h4 {
+  font-size: var(--dos-font-size);
+  color: var(--dos-pink);
+}
+
+h5, h6 {
+  font-size: var(--dos-font-size);
+}
+
+.page-header {
+  background: var(--dos-alert-bg);
+  padding: var(--dos-line-height) calc(var(--dos-line-width) * 2);
+  margin: var(--dos-line-height) 0;
+}
+
+.page-header h1 {
+  color: var(--dos-alert-text);
+}
+
+.page-header time {
+  color: var(--dos-alert-text);
+}
+
+ul, ol {
+  padding: 0;
+  margin: 0 0 var(--dos-line-height) calc(var(--dos-line-width) * 2 - 2px);
+}
+
+ul {
+  list-style: square;
+}
+
+ol {
+  list-style: decimal;
+  margin-left: 21px;
+}
+
+ol > li {
+  padding-left: 0;
+  margin-left: 12px;
+}
+
+ul ul, ul ol, ol ol, ol ul {
+  margin-bottom: 0;
+  list-style: square;
+}
+
+li {
+  line-height: var(--dos-line-height);
+  padding-left: 4px;
+  margin-left: 0;
+}
+
+ul.unstyled, ol.unstyled {
+  margin-left: 0;
+  list-style: none;
+}
+
+ul.unstyled > li, ol.unstyled > li {
+  padding-left: 0;
+}
+
+ul.inline, ol.inline {
+  margin-left: 0;
+  list-style: none;
+}
+
+ul.inline > li, ol.inline > li {
+  display: inline-block;
+  padding-left: 10.7px;
+  padding-right: 9.5px;
+}
+
+dl {
+  margin-bottom: var(--dos-line-height);
+}
+
+dt, dd {
+  line-height: var(--dos-line-height);
+}
+
+dt {
+  font-weight: normal;
+}
+
+dd {
+  margin-left: 21px;
+}
+
+hr {
+  margin: 6px 0 7px;
+  border: 0;
+  border-top: 0;
+  border-bottom: var(--dos-border-width) solid var(--dos-white);
+}
+
+blockquote {
+  padding: var(--dos-pad-t) var(--dos-pad-r) var(--dos-pad-b) var(--dos-pad-l);
+  margin: 0 0 var(--dos-line-height);
+  border: var(--dos-border-single);
+  border-left: 6px double var(--dos-gray);
+  background: var(--dos-black);
+}
+
+blockquote p {
+  margin-bottom: 0;
+  font-size: var(--dos-font-size);
+  line-height: var(--dos-line-height);
+}
+
+blockquote small {
+  display: block;
+  line-height: var(--dos-line-height);
+  color: var(--dos-gray);
+}
+
+blockquote small::before {
+  content: '\2014 \00A0';
+}
+
+abbr[title] {
+  border: 0;
+  cursor: help;
+}
+
+address {
+  display: block;
+  margin-bottom: var(--dos-line-height);
+  font-style: normal;
+  line-height: var(--dos-line-height);
+}
+
+.page-tags {
+  margin: var(--dos-line-height) 0 0;
+}
+
+.page-tags .label {
+  margin-right: var(--dos-char-width);
+  text-decoration: none;
+}
